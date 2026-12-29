@@ -6,6 +6,9 @@
 <title>SMA AL-FIIL - For The Brighter Future</title>
 <meta name="description" content="Website resmi SMA AL-FIIL, Kutawaringin, Kabupaten Bandung. Profil, berita, ekstrakurikuler, galeri, dan pendaftaran.">
 <meta name="theme-color" content="#0a1f44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SMA AL-FIIL - For The Brighter Future">
+<meta property="og:description" content="Profil, kegiatan, dan informasi penerimaan murid baru SMA AL-FIIL, Kutawaringin, Kabupaten Bandung.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%230a1f44%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2744%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23f0c040%27%3EAF%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -174,7 +177,7 @@ body {
   display:flex; align-items:center; gap:12px;
 }
 .nav-logo {
-  width:46px; height:46px; border-radius:50%;
+  width:52px; height:52px; border-radius:50%;
   border:2px solid var(--emas);
   object-fit:cover;
   background:var(--emas);
@@ -200,8 +203,8 @@ body {
 .nav-links a {
   color:rgba(255,255,255,0.85);
   text-decoration:none;
-  font-size:0.85rem;
-  padding:6px 12px;
+  font-size:0.92rem;
+  padding:6px 11px;
   border-radius:4px;
   transition:all 0.2s;
   font-family:'Crimson Pro',serif;
@@ -255,7 +258,7 @@ body {
 /* ===== HERO ===== */
 #hero {
   min-height:100vh;
-  background:linear-gradient(135deg, #0a1f44 0%, #1a3a6b 40%, #1e4d8c 70%, #c8960c 100%);
+  background:linear-gradient(160deg, #081a3a 0%, #0f2a57 45%, #1a3a6b 100%);
   position:relative; overflow:hidden;
   display:flex; align-items:center; justify-content:center;
   text-align:center;
@@ -320,10 +323,10 @@ body {
   font-weight:700;
 }
 .hero-desc {
-  color:rgba(255,255,255,0.8);
+  color:rgba(255,255,255,0.9);
   font-size:1.05rem; line-height:1.7;
   margin-bottom:2rem;
-  font-weight:300;
+  font-weight:400;
 }
 .hero-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
 .btn-primary {
@@ -858,6 +861,32 @@ footer a { color:var(--emas-muda); text-decoration:none; }
   .admin-main { padding:1rem; }
 }
 
+
+/* ===== HERO BADGES + WA FLOAT ===== */
+#heroLogoWrap { display:none; }
+.hero-badges { display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.2rem; }
+.hero-announce {
+  background:rgba(240,192,64,0.16); color:var(--emas-muda);
+  border:1px solid rgba(240,192,64,0.5); border-radius:20px;
+  padding:6px 16px; font-size:0.92rem; font-weight:600; text-decoration:none;
+  transition:background 0.2s;
+}
+.hero-announce:hover { background:rgba(240,192,64,0.3); }
+.hero-akre {
+  background:rgba(255,255,255,0.1); color:var(--putih);
+  border:1px solid rgba(255,255,255,0.3); border-radius:20px;
+  padding:6px 16px; font-size:0.92rem; font-weight:600;
+}
+#waFloat {
+  position:fixed; left:18px; bottom:18px; z-index:900;
+  width:56px; height:56px; border-radius:50%;
+  background:#25d366; color:#fff; font-size:1.9rem;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,0.35); text-decoration:none;
+  transition:transform 0.2s;
+}
+#waFloat:hover { transform:scale(1.08); }
+
 /* ===== LIGHTBOX ===== */
 #lightbox {
   position:fixed; inset:0; background:rgba(0,0,0,0.92);
@@ -891,6 +920,127 @@ footer a { color:var(--emas-muda); text-decoration:none; }
 .alert-error { background:rgba(220,38,38,0.1); color:var(--merah); border:1px solid rgba(220,38,38,0.2); }
 .alert-success { background:rgba(45,106,79,0.1); color:var(--hijau); border:1px solid rgba(45,106,79,0.2); }
 </style>
+<style>
+/* ===== REVISI TAMPILAN ===== */
+:root { --abu:#4b5563; }
+body { background:#fff; font-size:1.05rem; }
+.section { padding:88px 1.5rem; }
+#profil, #ekskul, #guru { background:var(--krem); }
+#berita, #visi, #galeri, #kontak { background:#fff; }
+.section-tag { background:transparent; color:#8a6500; font-weight:600; padding:0; display:block; }
+
+/* hero rata kiri, foto lebih terlihat */
+#hero { min-height:88vh; justify-content:flex-start; text-align:left; }
+.hero-bg.has-image { opacity:0.85; }
+.hero-pattern { background:linear-gradient(90deg, rgba(8,26,58,.95) 0%, rgba(8,26,58,.82) 45%, rgba(8,26,58,.35) 100%); }
+.hero-content { max-width:1100px; width:100%; margin:0 auto; padding:130px 1.5rem 150px; }
+.hero-title { font-size:clamp(2.8rem, 8vw, 5.5rem); }
+.hero-desc { max-width:580px; font-size:1.2rem; }
+.hero-buttons, .hero-badges, .hero-stats { justify-content:flex-start; }
+.hero-stats { max-width:580px; margin-top:2.5rem; padding-top:1.5rem; }
+.stat-label { color:rgba(255,255,255,.85); font-size:.95rem; }
+
+/* akses cepat */
+.quick-wrap { padding:0 1.5rem; position:relative; z-index:5; margin-top:-64px; }
+.quick { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr);
+  background:#fff; border-radius:16px; box-shadow:0 14px 40px rgba(10,31,68,.16); overflow:hidden; }
+.quick a { padding:1.5rem; text-decoration:none; color:var(--hijau-tua); border-top:4px solid var(--emas); transition:background .2s; }
+.quick a + a { border-left:1px solid #e5e7eb; }
+.quick a:hover { background:var(--krem); }
+.quick i { font-size:1.5rem; color:var(--hijau-cerah); display:block; margin-bottom:.6rem; }
+.quick b { display:block; font-family:'Playfair Display',serif; font-size:1.1rem; }
+.quick span { color:var(--abu); font-size:.95rem; }
+
+/* kartu */
+.profil-info td:first-child, .profil-info td:last-child { font-size:1rem; }
+.ekskul-grid, .news-grid { grid-template-columns:repeat(auto-fit,minmax(260px,340px)); justify-content:center; }
+.guru-grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1.25rem; }
+.guru-grid.ringkas .guru-card:nth-child(n+9) { display:none; }
+.guru-photo { width:112px; height:112px; }
+.inisial { color:#fff; font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; }
+.guru-mapel { color:#8a6500; font-size:.95rem; }
+.guru-role { font-size:.92rem; }
+.btn-more { background:transparent; border:2px solid var(--hijau); color:var(--hijau); padding:10px 28px;
+  border-radius:30px; font-family:'Crimson Pro',serif; font-size:1rem; font-weight:700; cursor:pointer; }
+.btn-more:hover { background:var(--hijau); color:#fff; }
+
+/* SPMB */
+.spmb { background:linear-gradient(135deg,#0a1f44,#1a3a6b) !important; color:#fff; }
+.spmb .section-title { color:#fff; }
+.spmb .section-desc { color:rgba(255,255,255,.85); }
+.spmb .section-tag { color:var(--emas-muda); }
+.spmb .hero-buttons { justify-content:center; margin-top:2.5rem; }
+.steps { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; counter-reset:s; }
+.steps li { counter-increment:s; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:1.5rem; line-height:1.6; }
+.steps li::before { content:counter(s); display:flex; align-items:center; justify-content:center; width:40px; height:40px;
+  border-radius:50%; background:var(--emas-muda); color:var(--hijau-tua); font-weight:700; margin-bottom:.9rem; }
+.steps h3 { font-family:'Playfair Display',serif; margin-bottom:.3rem; }
+
+.foot-links { display:flex; gap:1.25rem; justify-content:center; flex-wrap:wrap; margin-top:.8rem; }
+footer { padding-bottom:6rem; }
+
+@media(max-width:1100px){ #navbar{padding:0 1rem} .nav-links a{padding:6px 7px} }
+@media(max-width:900px){ .quick{grid-template-columns:1fr 1fr} .quick a+a{border-left:none} .nav-links a{padding:10px 16px} }
+@media(max-width:768px){
+  .steps { grid-template-columns:1fr; }
+  .section { padding:64px 1.25rem; }
+  .hero-content { padding:110px 1.25rem 100px; }
+  .hero-pattern { background:rgba(8,26,58,.8); }
+  .guru-grid { grid-template-columns:1fr 1fr; gap:.8rem; }
+  .guru-card { padding:1.25rem .6rem; }
+  .guru-photo { width:88px; height:88px; }
+}
+@media(max-width:480px){ .quick a{padding:1rem} .quick span{display:none} }
+/* HP: judul Visi/Misi menempel pada isinya masing-masing */
+@media(max-width:768px){
+  #visi .vm-table thead { display:none; }
+  #visi .vm-td-visi::before, #visi .vm-td-misi::before { display:block; text-align:center; margin-bottom:1rem;
+    font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--hijau-tua); }
+  #visi .vm-td-visi::before { content:'Visi'; }
+  #visi .vm-td-misi::before { content:'Misi'; }
+}
+</style>
+<style>
+/* ===== GAMBAR MENGIKUTI BENTUK ASLI UNGGAHAN ===== */
+.news-grid, .ekskul-grid { align-items:start; }
+.news-card .news-img, .ekskul-card > img, .ekskul-card video {
+  width:100% !important; height:auto !important; max-height:520px; object-fit:contain !important; background:var(--krem); }
+.ekskul-card > div[id^="se_"] { height:auto !important; aspect-ratio:4/3; background:var(--krem); }
+.ekskul-card > div[id^="se_"] img { height:100% !important; object-fit:contain !important; }
+.galeri-grid { display:block; columns:240px; column-gap:1rem; }
+.galeri-item { aspect-ratio:auto; break-inside:avoid; margin-bottom:1rem; background:var(--krem); }
+.galeri-item img, .galeri-item video { display:block; width:100%; height:auto !important; }
+.galeri-placeholder { aspect-ratio:1; }
+.galeri-item { min-height:60px; }
+.modal-lg img, .modal-lg video { height:auto; max-height:70vh !important; object-fit:contain !important; }
+.admin-item-img { object-fit:contain !important; }
+
+/* ===== FOTO GURU BESAR ===== */
+.guru-card { padding:0 0 1.25rem; }
+.guru-photo { width:100%; height:auto; aspect-ratio:3/4; margin:0 0 1rem; border:0; border-radius:0; }
+.guru-photo img { object-position:center top; }
+.guru-name, .guru-mapel, .guru-role { padding:0 .75rem; }
+.guru-name { font-size:1.1rem; }
+.inisial { font-size:3.5rem; }
+@media(max-width:768px){ .guru-card{padding:0 0 1rem} .guru-photo{width:100%;height:auto} .guru-name{font-size:.98rem} .galeri-grid{columns:2;column-gap:.6rem} .galeri-item{margin-bottom:.6rem} }
+</style>
+<style>
+.berkas { margin-top:2rem; background:#fff; color:var(--gelap); border-radius:14px; padding:1.75rem; line-height:1.7; }
+.berkas h3 { font-family:'Playfair Display',serif; color:var(--hijau-tua); font-size:1.3rem; }
+.berkas ol { columns:2; column-gap:2.5rem; margin:1rem 0 1rem 1.25rem; }
+.berkas li { break-inside:avoid; padding:2px 0; }
+.berkas a { color:var(--hijau-cerah); font-weight:700; }
+@media(max-width:768px){ .berkas{padding:1.25rem} .berkas ol{columns:1} }
+</style>
+<style>
+/* ===== LATAR LEBIH BIRU + AKSEN EMAS ===== */
+#profil, #ekskul, #guru { background:#e8effc; }
+.news-card, .ekskul-card { border-top:4px solid var(--emas); }
+/* foto guru berbingkai emas */
+.guru-card { padding:10px 10px 1.25rem; }
+.guru-photo { border:3px solid var(--emas); border-radius:12px; background:var(--hijau-muda); }
+@media(max-width:768px){ .guru-card{padding:7px 7px 1rem} .guru-photo{border-width:2px} }
+</style>
 </head>
 <body>
 
@@ -908,16 +1058,17 @@ footer a { color:var(--emas-muda); text-decoration:none; }
   <ul class="nav-links" id="navLinks">
     <li><a href="#beranda">Beranda</a></li>
     <li><a href="#profil">Profil</a></li>
+    <li><a href="#visi">Visi &amp; Misi</a></li>
     <li><a href="#berita">Berita</a></li>
     <li><a href="#ekskul">Ekskul</a></li>
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#guru">Guru</a></li>
     <li><a href="#kontak">Kontak</a></li>
-    <li><a href="https://taplink.cc/smaalfiil" target="_blank" class="nav-daftar">Pendaftaran</a></li>
+    <li><a href="#spmb" class="nav-daftar">SPMB</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:0.5rem">
     <!-- Tombol admin disembunyikan. Akses: klik logo 5x atau tekan Ctrl+Shift+A -->
-    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Buka menu navigasi">
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -936,19 +1087,90 @@ footer a { color:var(--emas-muda); text-decoration:none; }
       <div class="hero-logo-wrap" id="heroLogoWrap">
         <span class="hero-logo-placeholder" id="heroLogoText">AF</span>
       </div>
+      <div class="hero-badges" id="heroBadges" style="display:none">
+        <a id="heroAnnounce" class="hero-announce" href="https://docs.google.com/forms/d/e/1FAIpQLSeHAEBnzvPYJNnYepsCZ7wOIuxK6MC4fh1XL6qlsGWeerxCEQ/viewform" target="_blank" rel="noopener" style="display:none"></a>
+        <span id="heroAkreditasi" class="hero-akre" style="display:none"></span>
+      </div>
       <div class="hero-subtitle">Selamat Datang di</div>
       <h1 class="hero-title">SMA AL-FIIL</h1>
       <div class="hero-tagline" id="heroTagline">For The Brighter Future</div>
       <p class="hero-desc" id="heroDesc">Lembaga pendidikan menengah atas yang berdiri sejak 3 Mei 2006, berkomitmen membentuk generasi yang tangguh, mandiri, dan siap mengabdi.</p>
       <div class="hero-buttons">
-        <a href="https://taplink.cc/smaalfiil" target="_blank" class="btn-primary">Daftar Sekarang</a>
+        <a href="#spmb" class="btn-primary">Info Pendaftaran</a>
         <a href="#profil" class="btn-outline">Tentang Kami</a>
       </div>
       <div class="hero-stats">
         <div class="stat-item"><div class="stat-num">2006</div><div class="stat-label">Berdiri Sejak</div></div>
-        <div class="stat-item"><div class="stat-num" id="statGuru">—</div><div class="stat-label">Tenaga Pendidik</div></div>
-        <div class="stat-item"><div class="stat-num" id="statEkskul">—</div><div class="stat-label">Ekstrakurikuler</div></div>
-        <div class="stat-item"><div class="stat-num" id="statBerita">—</div><div class="stat-label">Berita & Info</div></div>
+        <div class="stat-item" style="display:none"><div class="stat-num" id="statGuru">—</div><div class="stat-label">Guru &amp; Tendik</div></div>
+        <div class="stat-item" style="display:none"><div class="stat-num" id="statEkskul">—</div><div class="stat-label">Ekstrakurikuler</div></div>
+        <div class="stat-item" style="display:none"><div class="stat-num" id="statBerita">—</div><div class="stat-label">Berita & Info</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AKSES CEPAT -->
+<div class="quick-wrap">
+  <nav class="quick" aria-label="Akses cepat">
+    <a href="#spmb"><i class="fa-solid fa-user-plus"></i><b>Pendaftaran</b><span id="spmbTahunSingkat">SPMB 2027/2028</span></a>
+    <a href="#profil"><i class="fa-solid fa-school"></i><b>Profil</b><span>Kenali sekolah kami</span></a>
+    <a href="#ekskul"><i class="fa-solid fa-people-group"></i><b>Ekstrakurikuler</b><span>Kegiatan siswa</span></a>
+    <a href="#kontak"><i class="fa-solid fa-location-dot"></i><b>Lokasi &amp; Kontak</b><span>Hubungi atau kunjungi kami</span></a>
+  </nav>
+</div>
+
+<!-- BERITA -->
+<section class="section section-alt" id="berita">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Info Terkini</span>
+      <h2 class="section-title">Berita & Pengumuman</h2>
+      <div class="section-line"></div>
+      <p class="section-desc">Ikuti perkembangan terbaru dari SMA AL-FIIL</p>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <div class="loading">⏳ Memuat berita...</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section class="section" id="profil">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tentang Kami</span>
+      <h2 class="section-title">Profil Sekolah</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="profil-grid">
+      <div class="profil-info">
+        <table>
+          <tr><td>Nama Sekolah</td><td>SMA AL-FIIL</td></tr>
+          <tr><td>Berdiri Sejak</td><td>3 Mei 2006</td></tr>
+          <tr><td>Alamat</td><td id="alamatText">Jln. Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kab. Bandung</td></tr>
+          <tr><td>Email</td><td><span id="emailDisplay1" style="color:var(--hijau);cursor:pointer" onclick="bukaEmail()">smaalfiil15&#64;gmail&#46;com</span></td></tr>
+          <tr><td>WhatsApp</td><td><a href="https://wa.me/6285659627944" style="color:var(--hijau)">0856-5962-7944</a></td></tr>
+          <tr><td>Jenjang</td><td>Sekolah Menengah Atas (SMA)</td></tr>
+          <tr><td>Status</td><td>Swasta / Yayasan</td></tr>
+        </table>
+        <div style="margin-top:2rem">
+          <h3 style="font-family:'Playfair Display',serif;color:var(--hijau-tua);margin-bottom:1rem;font-size:1.2rem">Tentang Sekolah</h3>
+          <p id="tentangText" style="color:var(--abu);line-height:1.8;font-size:1rem">SMA AL-FIIL merupakan lembaga pendidikan menengah atas yang berdiri sejak 3 Mei 2006, berlokasi di Jalan Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kabupaten Bandung. Sekolah ini hadir dengan komitmen kuat dalam membentuk generasi muda yang tangguh, mandiri, berakhlak mulia, dan siap mengabdi kepada masyarakat serta bangsa.</p>
+          <p style="color:var(--abu);line-height:1.8;font-size:1rem;margin-top:0.8rem">Sebagai institusi pendidikan swasta berbasis yayasan, SMA AL-FIIL tidak hanya menekankan pencapaian akademik semata, tetapi juga menjadikan pembentukan karakter, penguatan nilai-nilai keislaman, dan pengembangan potensi siswa sebagai pondasi utama. Suasana belajar yang kondusif, religius, dan penuh kekeluargaan menjadi ciri khas yang membedakan sekolah ini dari institusi lainnya.</p>
+          <p style="color:var(--abu);line-height:1.8;font-size:1rem;margin-top:0.8rem">Selama dua dekade berkiprah di dunia pendidikan, SMA AL-FIIL telah menghasilkan lulusan-lulusan berkualitas yang mampu bersaing di perguruan tinggi maupun di dunia kerja. Didukung oleh tenaga pendidik yang berpengalaman dan berdedikasi, sekolah terus berinovasi dalam proses pembelajaran agar sesuai dengan kebutuhan zaman, tanpa meninggalkan nilai-nilai luhur yang menjadi landasan berdirinya sekolah ini.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;color:var(--hijau-tua);margin-bottom:1rem;font-size:1.2rem">Tujuan Pendidikan</h3>
+        <ul class="tujuan-list" id="tujuanList">
+          <li>Terwujudnya lingkungan sekolah yang religius dengan seluruh warga taat beribadah</li>
+          <li>Terciptanya suasana ukhuwah islamiyah di lingkungan sekolah</li>
+          <li>Terciptanya lingkungan belajar yang kondusif dan nyaman</li>
+          <li>Terwujudnya peningkatan prestasi akademik yang unggul</li>
+          <li>Terciptanya lulusan yang mampu bersaing dalam seleksi perguruan tinggi</li>
+          <li>Terwujudnya lulusan yang berkualitas dan siap kerja</li>
+          <li>Terciptanya kemitraan yang harmonis dengan berbagai pihak</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1093,25 +1315,6 @@ footer a { color:var(--emas-muda); text-decoration:none; }
       }
     </style>
 
-    <!-- Quotes Pendidikan -->
-    <div class="quotes-grid">
-      <div class="quote-card" style="border-top:4px solid var(--emas)">
-        <div class="quote-mark" style="color:var(--emas)">"</div>
-        <p class="quote-text">Pendidikan adalah senjata paling ampuh yang bisa kamu gunakan untuk mengubah dunia.</p>
-        <p class="quote-author" style="color:var(--emas)">— Nelson Mandela</p>
-      </div>
-      <div class="quote-card" style="border-top:4px solid var(--hijau-muda)">
-        <div class="quote-mark" style="color:var(--hijau-muda)">"</div>
-        <p class="quote-text">Tujuan pendidikan bukan mengisi ember, melainkan menyalakan api semangat dalam diri.</p>
-        <p class="quote-author" style="color:var(--hijau-muda)">— William Butler Yeats</p>
-      </div>
-      <div class="quote-card" style="border-top:4px solid var(--hijau-tua)">
-        <div class="quote-mark" style="color:var(--hijau-tua)">"</div>
-        <p class="quote-text">Guru yang baik tidak hanya mengajarkan ilmu, tetapi menginspirasi siswa untuk terus belajar seumur hidup.</p>
-        <p class="quote-author" style="color:var(--hijau-tua)">— Ki Hajar Dewantara</p>
-      </div>
-    </div>
-
     <!-- Tabel Visi & Misi -->
     <div class="vm-table-wrap">
       <table class="vm-table">
@@ -1161,63 +1364,6 @@ footer a { color:var(--emas-muda); text-decoration:none; }
   </div>
 </section>
 
-<!-- PROFIL -->
-<section class="section" id="profil">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Tentang Kami</span>
-      <h2 class="section-title">Profil Sekolah</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="profil-grid">
-      <div class="profil-info">
-        <table>
-          <tr><td>Nama Sekolah</td><td>SMA AL-FIIL</td></tr>
-          <tr><td>Berdiri Sejak</td><td>3 Mei 2006</td></tr>
-          <tr><td>Alamat</td><td id="alamatText">Jln. Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kab. Bandung</td></tr>
-          <tr><td>Email</td><td><span id="emailDisplay1" style="color:var(--hijau);cursor:pointer" onclick="bukaEmail()">smaalfiil15&#64;gmail&#46;com</span></td></tr>
-          <tr><td>WhatsApp</td><td><a href="https://wa.me/6285659627944" style="color:var(--hijau)">0856-5962-7944</a></td></tr>
-          <tr><td>Jenjang</td><td>Sekolah Menengah Atas (SMA)</td></tr>
-          <tr><td>Status</td><td>Swasta / Yayasan</td></tr>
-        </table>
-        <div style="margin-top:2rem">
-          <h3 style="font-family:'Playfair Display',serif;color:var(--hijau-tua);margin-bottom:1rem;font-size:1.2rem">Tentang Sekolah</h3>
-          <p id="tentangText" style="color:var(--abu);line-height:1.8;font-size:1rem">SMA AL-FIIL merupakan lembaga pendidikan menengah atas yang berdiri sejak 3 Mei 2006, berlokasi di Jalan Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kabupaten Bandung. Sekolah ini hadir dengan komitmen kuat dalam membentuk generasi muda yang tangguh, mandiri, berakhlak mulia, dan siap mengabdi kepada masyarakat serta bangsa.</p>
-          <p style="color:var(--abu);line-height:1.8;font-size:1rem;margin-top:0.8rem">Sebagai institusi pendidikan swasta berbasis yayasan, SMA AL-FIIL tidak hanya menekankan pencapaian akademik semata, tetapi juga menjadikan pembentukan karakter, penguatan nilai-nilai keislaman, dan pengembangan potensi siswa sebagai pondasi utama. Suasana belajar yang kondusif, religius, dan penuh kekeluargaan menjadi ciri khas yang membedakan sekolah ini dari institusi lainnya.</p>
-          <p style="color:var(--abu);line-height:1.8;font-size:1rem;margin-top:0.8rem">Selama lebih dari satu dekade berkiprah di dunia pendidikan, SMA AL-FIIL telah menghasilkan lulusan-lulusan berkualitas yang mampu bersaing di perguruan tinggi maupun di dunia kerja. Didukung oleh tenaga pendidik yang berpengalaman dan berdedikasi, sekolah terus berinovasi dalam proses pembelajaran agar sesuai dengan kebutuhan zaman, tanpa meninggalkan nilai-nilai luhur yang menjadi landasan berdirinya sekolah ini.</p>
-        </div>
-      </div>
-      <div>
-        <h3 style="font-family:'Playfair Display',serif;color:var(--hijau-tua);margin-bottom:1rem;font-size:1.2rem">Tujuan Pendidikan</h3>
-        <ul class="tujuan-list" id="tujuanList" style="display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;">
-          <li>Terwujudnya lingkungan sekolah yang religius dengan seluruh warga taat beribadah</li>
-          <li>Terciptanya suasana ukhuwah islamiyah di lingkungan sekolah</li>
-          <li>Terciptanya lingkungan belajar yang kondusif dan nyaman</li>
-          <li>Terwujudnya peningkatan prestasi akademik yang unggul</li>
-          <li>Terciptanya lulusan yang mampu bersaing dalam seleksi perguruan tinggi</li>
-          <li>Terwujudnya lulusan yang berkualitas dan siap kerja</li>
-          <li style="grid-column:1/-1">Terciptanya kemitraan yang harmonis dengan berbagai pihak</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BERITA -->
-<section class="section section-alt" id="berita">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Info Terkini</span>
-      <h2 class="section-title">Berita & Pengumuman</h2>
-      <div class="section-line"></div>
-      <p class="section-desc">Ikuti perkembangan terbaru dari SMA AL-FIIL</p>
-    </div>
-    <div class="news-grid" id="newsGrid">
-      <div class="loading">⏳ Memuat berita...</div>
-    </div>
-  </div>
-</section>
-
 <!-- EKSKUL -->
 <section class="section" id="ekskul">
   <div class="container">
@@ -1251,12 +1397,37 @@ footer a { color:var(--emas-muda); text-decoration:none; }
 <section class="section" id="guru">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Tenaga Pendidik</span>
-      <h2 class="section-title">Data Guru & Kepala Sekolah</h2>
+      <span class="section-tag">Sumber Daya Manusia</span>
+      <h2 class="section-title">Guru &amp; Tenaga Kependidikan</h2>
       <div class="section-line"></div>
     </div>
     <div class="guru-grid" id="guruGrid">
       <div class="loading">⏳ Memuat data guru...</div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <button type="button" id="guruToggle" class="btn-more" style="display:none" onclick="toggleGuru()"></button>
+    </div>
+  </div>
+</section>
+
+<!-- SPMB -->
+<section class="section spmb" id="spmb">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" id="spmbTahun">Tahun Ajaran 2027/2028</span>
+      <h2 class="section-title">Cara Mendaftar (SPMB)</h2>
+      <div class="section-line"></div>
+      <p class="section-desc">Tanyakan jadwal, syarat, dan biaya langsung kepada sekolah.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Tanya panitia</h3><p>Hubungi sekolah lewat WhatsApp untuk informasi jadwal, syarat, dan biaya.</p></li>
+      <li><h3>Isi pendaftaran</h3><p>Buka tautan pendaftaran dan ikuti petunjuk yang tersedia.</p></li>
+      <li><h3>Serahkan berkas</h3><p>Lengkapi berkas di bawah ini dan kumpulkan ketika masuk sekolah.</p></li>
+    </ol>
+    <div class="berkas"><h3>Berkas yang dilengkapi</h3><p id="spmbCatatan">Dikumpulkan ketika masuk sekolah, dalam map biola warna kuning.</p><ol id="spmbBerkas"><li>Fotokopi ijazah (2 lembar)</li><li>Fotokopi surat keterangan lulus SMP (2 lembar)</li><li>Fotokopi surat kelakuan baik (2 lembar)</li><li>Fotokopi Kartu Keluarga (2 lembar)</li><li>Fotokopi NISN (2 lembar)</li><li>Fotokopi akta kelahiran (2 lembar)</li><li>Fotokopi KTP ayah (2 lembar)</li><li>Fotokopi KTP ibu (2 lembar)</li><li>Fotokopi kartu KIP/KPS, jika ada (2 lembar)</li><li>Pas foto 3 x 4 (4 lembar)</li></ol><p>Narahubung: <b id="spmbNama">Muh. Rosidin</b>, <a id="spmbNomor" href="https://wa.me/6285659627944" target="_blank" rel="noopener">0856-5962-7944</a></p></div>
+    <div class="hero-buttons">
+      <a id="spmbLink" href="https://docs.google.com/forms/d/e/1FAIpQLSeHAEBnzvPYJNnYepsCZ7wOIuxK6MC4fh1XL6qlsGWeerxCEQ/viewform" target="_blank" rel="noopener" class="btn-primary">Daftar Online</a>
+      <a id="spmbWa" href="https://wa.me/6285659627944?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20SPMB%20SMA%20AL-FIIL" target="_blank" rel="noopener" class="btn-outline">Tanya via WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1320,6 +1491,11 @@ footer a { color:var(--emas-muda); text-decoration:none; }
   <div style="font-size:0.9rem;margin-bottom:0.5rem">
     Jln. Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kab. Bandung
   </div>
+  <div class="foot-links">
+    <a href="#profil">Profil</a><a href="#spmb">SPMB</a><a href="#kontak">Kontak</a>
+    <a href="https://instagram.com/smaalfiil" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://youtube.com/@smaalfiil" target="_blank" rel="noopener">YouTube</a>
+  </div>
   <div style="font-size:0.8rem;margin-top:1rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:1rem">
     <span id="footerCopy" style="cursor:default">©</span> <span id="footerYear">2024</span> SMA AL-FIIL. All rights reserved. | 
     <span style="color:var(--emas-muda);cursor:pointer" onclick="bukaEmail()">smaalfiil15&#64;gmail&#46;com</span>
@@ -1328,6 +1504,9 @@ footer a { color:var(--emas-muda); text-decoration:none; }
 
 <!-- TOMBOL ADMIN TERSEMBUNYI (pojok kanan bawah, tidak terlihat) -->
 <button id="secretAdminBtn" onclick="openLogin()" title=""></button>
+
+<!-- WHATSAPP MENGAMBANG (kiri bawah, agar tidak bentrok dengan pemicu admin di kanan bawah) -->
+<a id="waFloat" href="https://wa.me/6285659627944?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20SMA%20AL-FIIL" target="_blank" rel="noopener" aria-label="Chat WhatsApp SMA AL-FIIL"><i class="fa-brands fa-whatsapp"></i></a>
 
 <!-- LIGHTBOX -->
 <div id="lightbox">
@@ -1373,6 +1552,7 @@ footer a { color:var(--emas-muda); text-decoration:none; }
       <li><button onclick="showAdmin('galeri')" id="menu-galeri"><i class="fa-solid fa-images"></i> Galeri</button></li>
       <li><button onclick="showAdmin('guru')" id="menu-guru"><i class="fa-solid fa-chalkboard-user"></i> Guru & Kepsek</button></li>
       <li><button onclick="showAdmin('profil')" id="menu-profil"><i class="fa-solid fa-school"></i> Profil Sekolah</button></li>
+      <li><button onclick="showAdmin('spmb')" id="menu-spmb"><i class="fa-solid fa-user-plus"></i> SPMB</button></li>
       <li><button onclick="showAdmin('password')" id="menu-password"><i class="fa-solid fa-key"></i> Ubah Password</button></li>
       <li><button onclick="closeAdmin()" class="admin-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button></li>
     </ul>
@@ -1476,6 +1656,14 @@ footer a { color:var(--emas-muda); text-decoration:none; }
           <label class="admin-form-label">Deskripsi Hero</label>
           <textarea class="admin-form-textarea" id="adminHeroDesc"></textarea>
         </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label class="admin-form-label">Pengumuman (opsional, contoh: Pendaftaran Siswa Baru 2027 dibuka). Kosongkan untuk menyembunyikan.</label>
+          <input type="text" class="admin-form-input" id="adminPengumuman" placeholder="Pendaftaran Siswa Baru 2027 dibuka">
+        </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label class="admin-form-label">Akreditasi / status (opsional, contoh: Terakreditasi B). Kosongkan untuk menyembunyikan.</label>
+          <input type="text" class="admin-form-input" id="adminAkreditasi" placeholder="Terakreditasi ...">
+        </div>
         <button class="btn-add" onclick="saveHeroText()">💾 Simpan Teks Hero</button>
       </div>
     </div>
@@ -1561,6 +1749,29 @@ footer a { color:var(--emas-muda); text-decoration:none; }
           <textarea class="admin-form-textarea" id="adminTujuan" style="min-height:150px"></textarea>
         </div>
         <button class="btn-add" onclick="saveProfil()">💾 Simpan Profil</button>
+      </div>
+    </div>
+
+    <!-- SPMB -->
+    <div class="admin-section" id="admin-spmb">
+      <div class="admin-title">📝 Kelola Pendaftaran (SPMB)</div>
+      <div class="admin-card" style="max-width:640px">
+        <div class="form-group"><label class="admin-form-label" >Tahun ajaran</label><input type="text" class="admin-form-input" id="adminSpmbTahun" value="2027/2028"></div>
+        <div class="form-group"><label class="admin-form-label" >Tautan formulir pendaftaran (diawali https://)</label><input type="text" class="admin-form-input" id="adminSpmbLink" value="https://docs.google.com/forms/d/e/1FAIpQLSeHAEBnzvPYJNnYepsCZ7wOIuxK6MC4fh1XL6qlsGWeerxCEQ/viewform"></div>
+        <div class="form-group"><label class="admin-form-label" >Berkas pendaftaran (satu per baris)</label><textarea class="admin-form-textarea" id="adminSpmbBerkas" style="min-height:240px">Fotokopi ijazah (2 lembar)
+Fotokopi surat keterangan lulus SMP (2 lembar)
+Fotokopi surat kelakuan baik (2 lembar)
+Fotokopi Kartu Keluarga (2 lembar)
+Fotokopi NISN (2 lembar)
+Fotokopi akta kelahiran (2 lembar)
+Fotokopi KTP ayah (2 lembar)
+Fotokopi KTP ibu (2 lembar)
+Fotokopi kartu KIP/KPS, jika ada (2 lembar)
+Pas foto 3 x 4 (4 lembar)</textarea></div>
+        <div class="form-group"><label class="admin-form-label" >Catatan pengumpulan berkas</label><input type="text" class="admin-form-input" id="adminSpmbCatatan" value="Dikumpulkan ketika masuk sekolah, dalam map biola warna kuning."></div>
+        <div class="form-group"><label class="admin-form-label" >Nama narahubung</label><input type="text" class="admin-form-input" id="adminSpmbNama" value="Muh. Rosidin"></div>
+        <div class="form-group"><label class="admin-form-label" >Nomor WhatsApp narahubung</label><input type="text" class="admin-form-input" id="adminSpmbNomor" value="0856-5962-7944"></div>
+        <button class="btn-add" onclick="saveSpmb()">💾 Simpan SPMB</button>
       </div>
     </div>
 
@@ -1892,9 +2103,10 @@ async function uploadVideoToCloudinary(file) {
 async function loadBerita() {
   var rows = await dbSelect('berita', 'tanggal');
   var grid = document.getElementById('newsGrid');
+  toggleSection('berita', rows.length > 0);
   if (!rows.length) {
-    grid.innerHTML = '<div class="loading" style="color:var(--abu)">Belum ada berita.</div>';
-    document.getElementById('statBerita').textContent = '0';
+    grid.innerHTML = '';
+    setStat('statBerita', 0);
     return;
   }
 
@@ -1932,7 +2144,7 @@ async function loadBerita() {
     '</div>';
   }
   grid.innerHTML = html;
-  document.getElementById('statBerita').textContent = rows.length;
+  setStat('statBerita', rows.length);
 
   // Pasang event listener setelah HTML dirender
   grid.querySelectorAll('.news-card').forEach(function(card) {
@@ -1949,7 +2161,7 @@ async function loadEkskul() {
   const grid = document.getElementById('ekskulGrid');
   if (!rows.length) {
     grid.innerHTML = '<div class="loading" style="color:var(--abu)">Belum ada data ekskul.</div>';
-    document.getElementById('statEkskul').textContent = '0';
+    setStat('statEkskul', 0);
     return;
   }
   grid.innerHTML = rows.map(function(e) {
@@ -1979,14 +2191,15 @@ async function loadEkskul() {
       (e.jadwal?'<span class="ekskul-badge">🕐 '+escHtml(e.jadwal)+'</span>':'')+
       '</div></div>';
   }).join('');
-  document.getElementById('statEkskul').textContent = rows.length;
+  setStat('statEkskul', rows.length);
 }
 
 async function loadGaleri() {
   const rows = await dbSelect('galeri', 'created_at');
   const grid = document.getElementById('galeriGrid');
+  toggleSection('galeri', rows.length > 0);
   if (!rows.length) {
-    grid.innerHTML = '<div class="loading" style="color:var(--abu)">Belum ada foto di galeri.</div>';
+    grid.innerHTML = '';
     return;
   }
   grid.innerHTML = rows.map(function(g) {
@@ -1997,7 +2210,7 @@ async function loadGaleri() {
       media = '<video src="' + escAttr(g.video) + '" style="width:100%;height:100%;object-fit:cover" muted playsinline loop onmouseenter="this.play()" onmouseleave="this.pause()"></video>' +
               '<div style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:8px">▶ Video</div>';
     } else if (g.foto) {
-      media = '<img src="' + escAttr(cld(g.foto, 500)) + '" alt="' + escHtml(g.caption||'') + '" loading="lazy">';
+      media = '<img src="' + escAttr(cld(g.foto, 700)) + '" alt="' + escHtml(g.caption||'') + '" loading="lazy">';
     } else {
       media = '<div class="galeri-placeholder">🖼</div>';
     }
@@ -2013,28 +2226,29 @@ async function loadGuru() {
   const grid = document.getElementById('guruGrid');
   if (!rows.length) {
     grid.innerHTML = '<div class="loading" style="color:var(--abu)">Belum ada data guru.</div>';
-    document.getElementById('statGuru').textContent = '0';
+    setStat('statGuru', 0);
     return;
   }
-  // Sort: Kepala Sekolah first
-  rows.sort((a,b) => {
-    if (a.jabatan === 'Kepala Sekolah') return -1;
-    if (b.jabatan === 'Kepala Sekolah') return 1;
-    return 0;
-  });
+  // Urutan: Kepala Sekolah, Wakil, Guru, Staff TU
+  const urutan = { 'Kepala Sekolah': 0, 'Wakil Kepala Sekolah': 1, 'Guru': 2, 'Staff TU': 3 };
+  const rank = g => urutan[g.jabatan || 'Guru'] ?? 2;
+  rows.sort((a,b) => rank(a) - rank(b) || String(a.nama).localeCompare(String(b.nama), 'id'));
   grid.innerHTML = rows.map(function(g) {
     var foto = g.foto
-      ? '<img src="' + escAttr(cld(g.foto, 300)) + '" alt="' + escHtml(g.nama) + '" loading="lazy">'
-      : '👤';
+      ? '<img src="' + escAttr(cld(g.foto, 600)) + '" alt="' + escAttr(g.nama) + '" loading="lazy">'
+      : '<span class="inisial">' + escHtml(inisial(g.nama)) + '</span>';
+    var mapel = (g.mapel || '').trim();
+    var kepsek = g.jabatan === 'Kepala Sekolah';
     return '<div class="guru-card">' +
       '<div class="guru-photo">' + foto + '</div>' +
       '<div class="guru-name">' + escHtml(g.nama) + '</div>' +
-      '<div class="guru-mapel">' + escHtml(g.mapel||'') + '</div>' +
-      '<div class="guru-role">' + escHtml(g.jabatan||'Guru') + '</div>' +
-      (g.jabatan === 'Kepala Sekolah' ? '<div><span class="kepsek-badge">Kepala Sekolah</span></div>' : '') +
+      (mapel && mapel !== '-' ? '<div class="guru-mapel">' + escHtml(mapel) + '</div>' : '') +
+      (kepsek ? '<div><span class="kepsek-badge">Kepala Sekolah</span></div>'
+              : '<div class="guru-role">' + escHtml(g.jabatan || 'Guru') + '</div>') +
     '</div>';
   }).join('');
-  document.getElementById('statGuru').textContent = rows.length;
+  setupGuruToggle(rows.length);
+  setStat('statGuru', rows.length);
 }
 
 async function loadProfil() {
@@ -2063,6 +2277,9 @@ async function loadProfil() {
     if (el) el.value = map.hero_desc;
   }
   
+  applyHeroBadges(map.pengumuman, map.akreditasi);
+  applySpmb(map);
+
   // Populate admin fields if open
   const visiEl = document.getElementById('adminVisi');
   if (visiEl && map.visi) visiEl.value = map.visi;
@@ -2110,12 +2327,10 @@ function removeHeroVideo() {
 }
 
 function updateLogo(url) {
-  // Nav logo
+  // Logo hanya di navbar (logo kembar di hero dihapus); 'contain' agar logo tidak terpotong
   const navLogo = document.getElementById('navLogo');
-  navLogo.innerHTML = `<img src="${url}" alt="Logo SMA AL-FIIL">`;
-  // Hero logo
-  const heroWrap = document.getElementById('heroLogoWrap');
-  heroWrap.innerHTML = `<img src="${url}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  navLogo.style.background = 'rgba(255,255,255,0.96)';
+  navLogo.innerHTML = '<img src="' + escAttr(cld(url, 200)) + '" alt="Logo SMA AL-FIIL" style="width:100%;height:100%;object-fit:contain;padding:3px">';
 }
 
 function updateStats() {
@@ -2138,8 +2353,8 @@ async function adminLoadBerita() {
     var firstFoto = '';
     if (b.foto) { try { var a=JSON.parse(b.foto); firstFoto=Array.isArray(a)?a[0]:b.foto; } catch(e){ firstFoto=b.foto; } }
     var thumb = b.video
-      ? '<video src="'+b.video+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
-      : firstFoto ? '<img src="'+firstFoto+'" class="admin-item-img" alt="">'
+      ? '<video src="'+escAttr(b.video)+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
+      : firstFoto ? '<img src="'+escAttr(firstFoto)+'" class="admin-item-img" alt="">'
       : '<div class="admin-item-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--hijau)">📰</div>';
     html +=
       '<div class="admin-item-card" data-id="'+escHtml(b.id)+'">' +
@@ -2180,8 +2395,8 @@ async function adminLoadEkskul() {
     var firstFoto = '';
     if (e.foto) { try { var a=JSON.parse(e.foto); firstFoto=Array.isArray(a)?a[0]:e.foto; } catch(err){ firstFoto=e.foto; } }
     var thumb = e.video
-      ? '<video src="'+e.video+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
-      : firstFoto ? '<img src="'+firstFoto+'" class="admin-item-img" alt="">'
+      ? '<video src="'+escAttr(e.video)+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
+      : firstFoto ? '<img src="'+escAttr(firstFoto)+'" class="admin-item-img" alt="">'
       : '<div class="admin-item-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--hijau)">'+getEkskulEmoji(e.nama)+'</div>';
     html +=
       '<div class="admin-item-card" data-id="'+escHtml(e.id)+'">' +
@@ -2218,8 +2433,8 @@ async function adminLoadGaleri() {
   var html = '';
   rows.forEach(function(g) {
     var thumb = g.video
-      ? '<video src="'+g.video+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
-      : g.foto ? '<img src="'+g.foto+'" class="admin-item-img" alt="'+escHtml(g.caption||'')+'">'
+      ? '<video src="'+escAttr(g.video)+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
+      : g.foto ? '<img src="'+escAttr(g.foto)+'" class="admin-item-img" alt="'+escHtml(g.caption||'')+'">'
       : '<div class="admin-item-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--hijau)">🖼</div>';
     html +=
       '<div class="admin-item-card" data-id="'+escHtml(g.id)+'">' +
@@ -2253,7 +2468,7 @@ async function adminLoadGuru() {
   var html = '';
   rows.forEach(function(g) {
     var foto = g.foto
-      ? '<img src="'+g.foto+'" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--hijau-muda)">'
+      ? '<img src="'+escAttr(g.foto)+'" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--hijau-muda)">'
       : '<div style="width:50px;height:50px;border-radius:50%;background:var(--hijau);display:flex;align-items:center;justify-content:center;font-size:1.3rem">👤</div>';
     html +=
       '<div class="admin-item-card" data-id="'+escHtml(g.id)+'">' +
@@ -2293,6 +2508,9 @@ async function adminLoadProfil() {
   if (map.tujuan && f('adminTujuan')) f('adminTujuan').value = map.tujuan;
   if (map.tagline && f('adminTagline')) f('adminTagline').value = map.tagline;
   if (map.hero_desc && f('adminHeroDesc')) f('adminHeroDesc').value = map.hero_desc;
+  if (f('adminPengumuman')) f('adminPengumuman').value = map.pengumuman || '';
+  if (f('adminAkreditasi')) f('adminAkreditasi').value = map.akreditasi || '';
+  Object.keys(SPMB_FIELD).forEach(function(k){ if (map[k]) f(SPMB_FIELD[k]).value = map[k]; });
 }
 
 // ============================================================
@@ -2504,6 +2722,11 @@ async function saveHeroText() {
     const desc = document.getElementById('adminHeroDesc').value.trim();
     await dbUpsert('settings', { key: 'tagline', value: tagline });
     await dbUpsert('settings', { key: 'hero_desc', value: desc });
+    const pengumuman = document.getElementById('adminPengumuman').value.trim();
+    const akreditasi = document.getElementById('adminAkreditasi').value.trim();
+    await dbUpsert('settings', { key: 'pengumuman', value: pengumuman });
+    await dbUpsert('settings', { key: 'akreditasi', value: akreditasi });
+    applyHeroBadges(pengumuman, akreditasi);
     document.getElementById('heroTagline').textContent = tagline;
     document.getElementById('heroDesc').textContent = desc;
     showToast('✅ Teks hero berhasil disimpan!');
@@ -3080,17 +3303,17 @@ async function openBeritaDetail(idx) {
   // Siapkan media (foto pertama jika array, atau video)
   var mediaHtml = '';
   if (b.video) {
-    mediaHtml = '<video src="' + b.video + '" controls style="width:100%;border-radius:12px;margin-bottom:1rem;max-height:350px;object-fit:cover"></video>';
+    mediaHtml = '<video src="' + escAttr(b.video) + '" controls style="width:100%;border-radius:12px;margin-bottom:1rem;max-height:350px;object-fit:cover"></video>';
   } else if (b.foto) {
     var fotos = [];
     try { fotos = JSON.parse(b.foto); if (!Array.isArray(fotos)) fotos = [b.foto]; }
     catch(e) { fotos = [b.foto]; }
     if (fotos.length === 1) {
-      mediaHtml = '<img src="' + fotos[0] + '" style="width:100%;border-radius:12px;margin-bottom:1rem;max-height:350px;object-fit:cover" loading="lazy">';
+      mediaHtml = '<img src="' + escAttr(fotos[0]) + '" style="width:100%;border-radius:12px;margin-bottom:1rem;max-height:350px;object-fit:cover" loading="lazy">';
     } else if (fotos.length > 1) {
       // Slideshow untuk multi foto
       var slidesHtml = fotos.map(function(u, i) {
-        return '<img src="' + u + '" style="width:100%;border-radius:12px;max-height:350px;object-fit:cover;display:' + (i === 0 ? 'block' : 'none') + '" data-slide="' + i + '" loading="lazy">';
+        return '<img src="' + escAttr(u) + '" style="width:100%;border-radius:12px;max-height:350px;object-fit:cover;display:' + (i === 0 ? 'block' : 'none') + '" data-slide="' + i + '" loading="lazy">';
       }).join('');
       var dotsHtml = fotos.map(function(_, i) {
         return '<span onclick="detailSlide(this,' + i + ')" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + (i === 0 ? 'var(--emas)' : 'rgba(0,0,0,0.2)') + ';cursor:pointer;margin:0 3px;transition:background 0.2s"></span>';
@@ -3191,7 +3414,8 @@ document.querySelectorAll('.modal-overlay, .admin-modal-overlay').forEach(overla
 // NAVBAR
 // ============================================================
 function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
+  var open = document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open);
 }
 document.querySelectorAll('.nav-links a').forEach(a => {
   a.addEventListener('click', () => {
@@ -3220,6 +3444,102 @@ async function testCloudinary() {
   } catch (e) {
     el.style.color = '#ef4444'; el.textContent = '❌ ' + e.message;
   }
+}
+
+
+// Statistik: tampil hanya jika > 0 (hindari angka 0 di halaman publik)
+function setStat(id, n) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = n;
+  if (el.parentElement) el.parentElement.style.display = n > 0 ? '' : 'none';
+}
+
+// Badge hero: pengumuman (link ke pendaftaran) + akreditasi
+function applyHeroBadges(ann, akr) {
+  ann = (ann || '').trim(); akr = (akr || '').trim();
+  var a = document.getElementById('heroAnnounce'), k = document.getElementById('heroAkreditasi'), box = document.getElementById('heroBadges');
+  if (!a || !k || !box) return;
+  a.textContent = ann ? '📢 ' + ann : ''; a.style.display = ann ? 'inline-block' : 'none';
+  k.textContent = akr ? '🏅 ' + akr : ''; k.style.display = akr ? 'inline-block' : 'none';
+  box.style.display = (ann || akr) ? 'flex' : 'none';
+}
+
+// Bingkai slideshow ekskul mengikuti bentuk foto pertama
+document.addEventListener('load', function(e) {
+  var img = e.target;
+  if (img.tagName !== 'IMG' || !img.parentElement || img.parentElement.id.indexOf('se_') !== 0) return;
+  if (img === img.parentElement.querySelector('img') && img.naturalHeight)
+    img.parentElement.style.setProperty('aspect-ratio', Math.max(img.naturalWidth / img.naturalHeight, 0.75));
+}, true);
+
+// ===== SPMB (diatur dari panel admin, tersimpan di tabel settings) =====
+var SPMB_FIELD = { spmb_tahun:'adminSpmbTahun', spmb_link:'adminSpmbLink', spmb_berkas:'adminSpmbBerkas',
+  spmb_catatan:'adminSpmbCatatan', spmb_nama:'adminSpmbNama', spmb_nomor:'adminSpmbNomor' };
+
+function nomorWa(n) { return String(n).replace(/\D/g,'').replace(/^0/,'62'); }
+
+function applySpmb(map) {
+  var el = function(id){ return document.getElementById(id); };
+  if (map.spmb_tahun) {
+    el('spmbTahun').textContent = 'Tahun Ajaran ' + map.spmb_tahun;
+    el('spmbTahunSingkat').textContent = 'SPMB ' + map.spmb_tahun;
+  }
+  if (/^https:\/\//i.test(map.spmb_link || '')) {
+    el('spmbLink').href = map.spmb_link;
+    el('heroAnnounce').href = map.spmb_link;
+  }
+  if (map.spmb_berkas) el('spmbBerkas').innerHTML = map.spmb_berkas.split('\n').filter(function(s){ return s.trim(); })
+    .map(function(s){ return '<li>' + escHtml(s.trim()) + '</li>'; }).join('');
+  if (map.spmb_catatan) el('spmbCatatan').textContent = map.spmb_catatan;
+  if (map.spmb_nama) el('spmbNama').textContent = map.spmb_nama;
+  if (map.spmb_nomor) {
+    var wa = 'https://wa.me/' + nomorWa(map.spmb_nomor);
+    el('spmbNomor').textContent = map.spmb_nomor;
+    el('spmbNomor').href = wa;
+    el('spmbWa').href = wa + '?text=' + encodeURIComponent('Assalamualaikum, saya ingin bertanya tentang SPMB SMA AL-FIIL');
+  }
+}
+
+async function saveSpmb() {
+  var data = {};
+  Object.keys(SPMB_FIELD).forEach(function(k){ data[k] = document.getElementById(SPMB_FIELD[k]).value.trim(); });
+  if (Object.values(data).some(function(v){ return !v; })) return showToast('❌ Semua isian SPMB harus diisi', true);
+  if (!/^https:\/\//i.test(data.spmb_link)) return showToast('❌ Tautan harus diawali https://', true);
+  try {
+    for (var k in data) await dbUpsert('settings', { key: k, value: data[k] });
+    applySpmb(data);
+    showToast('✅ Data SPMB berhasil disimpan!');
+  } catch (e) { showToast('❌ ' + e.message, true); }
+}
+
+// Sembunyikan bagian kosong beserta tautan menunya
+function toggleSection(id, tampil) {
+  var s = document.getElementById(id);
+  if (s) s.style.display = tampil ? '' : 'none';
+  document.querySelectorAll('.nav-links a[href="#' + id + '"]').forEach(function(a) {
+    a.parentElement.style.display = tampil ? '' : 'none';
+  });
+}
+
+function inisial(nama) {
+  return String(nama || '').split(',')[0].replace(/\./g, ' ').trim().split(/\s+/)
+    .filter(function(k){ return k.length > 1; }).slice(0, 2)
+    .map(function(k){ return k[0].toUpperCase(); }).join('');
+}
+
+var GURU_AWAL = 8, guruTerbuka = false;
+function setupGuruToggle(total) {
+  var grid = document.getElementById('guruGrid'), btn = document.getElementById('guruToggle');
+  btn.style.display = total > GURU_AWAL ? '' : 'none';
+  btn.textContent = guruTerbuka ? 'Tampilkan lebih sedikit' : 'Lihat semua (' + total + ' orang)';
+  btn.dataset.total = total;
+  grid.classList.toggle('ringkas', !guruTerbuka);
+}
+function toggleGuru() {
+  guruTerbuka = !guruTerbuka;
+  setupGuruToggle(Number(document.getElementById('guruToggle').dataset.total));
+  if (!guruTerbuka) document.getElementById('guru').scrollIntoView();
 }
 
 // ============================================================
@@ -3288,7 +3608,6 @@ function showToast(msg, isError = false) {
 // SECRET ADMIN ACCESS — 5 CARA
 // 1. Ketik "alfiil" kapan saja (di luar input)     → semua device
 // 2. Klik pojok kanan bawah layar 3x cepat          → semua device  
-// 3. Swipe kiri-kanan-kiri di HP                    → HP/tablet
 // 4. Ctrl + Shift + A di keyboard                   → laptop/PC
 // 5. Tambahkan ?adminpage=1 di URL                  → semua device
 // ============================================================
@@ -3318,26 +3637,6 @@ document.addEventListener('click', function(e) {
     }
   }
 });
-
-// --- CARA 3: Swipe kiri-kanan-kiri di HP ---
-(function() {
-  var startX = 0, endX = 0;
-  var swipes = [], target = ['L','R','L'];
-  var swipeTimer = null;
-  document.addEventListener('touchstart', function(e) {
-    startX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  document.addEventListener('touchend', function(e) {
-    endX = e.changedTouches[0].screenX;
-    var diff = endX - startX;
-    if (Math.abs(diff) < 60) return;
-    swipes.push(diff < 0 ? 'L' : 'R');
-    if (swipes.length > 3) swipes.shift();
-    clearTimeout(swipeTimer);
-    if (swipes.join('') === target.join('')) { swipes = []; openLogin(); }
-    else { swipeTimer = setTimeout(function(){ swipes = []; }, 3000); }
-  }, { passive: true });
-})();
 
 // --- CARA 4: ketuk logo / © footer 5x ---
 // Ctrl+Shift+A dihapus: dipakai browser (Chrome = cari tab, Firefox = Add-ons), tidak bisa dicegat.
