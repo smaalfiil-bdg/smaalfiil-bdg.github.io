@@ -1045,6 +1045,30 @@ footer { padding-bottom:6rem; }
 /* layar tinggi (mis. HP dalam mode situs desktop): batasi tinggi hero */
 #hero { min-height:min(88vh, 760px); }
 </style>
+<style>
+/* ===== PERAPIAN DI HP ===== */
+@media(max-width:600px){
+  #waFloat { width:44px; height:44px; font-size:1.5rem; left:10px; bottom:10px; opacity:.95; }
+  #waFloat.sembunyi { opacity:0; pointer-events:none; }
+  .hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+  .stat-item { text-align:left; }
+  .quick a { display:flex; flex-direction:column; align-items:center; text-align:center; padding:1.1rem .5rem; border-top:0; }
+  .quick { border-top:4px solid var(--emas); gap:1px; background:#e5e7eb; }
+  .quick a { background:#fff; }
+  .quick b { font-size:1rem; }
+}
+</style>
+<style>
+/* HP: empat menu cepat sejajar satu baris seperti di laptop */
+@media(max-width:600px){
+  .quick-wrap { padding:0 .75rem; }
+  .quick { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .quick a { justify-content:flex-start; padding:.9rem .15rem; }
+  .quick a + a { border-left:0; }
+  .quick i { font-size:1.35rem; margin-bottom:.4rem; }
+  .quick b { font-family:'Crimson Pro',serif; font-size:.76rem; line-height:1.25; }
+}
+</style>
 </head>
 <body>
 
@@ -1118,7 +1142,7 @@ footer { padding-bottom:6rem; }
   <nav class="quick" aria-label="Akses cepat">
     <a href="#spmb"><i class="fa-solid fa-user-plus"></i><b>Pendaftaran</b><span id="spmbTahunSingkat">SPMB 2027/2028</span></a>
     <a href="#profil"><i class="fa-solid fa-school"></i><b>Profil</b><span>Kenali sekolah kami</span></a>
-    <a href="#ekskul"><i class="fa-solid fa-people-group"></i><b>Ekstrakurikuler</b><span>Kegiatan siswa</span></a>
+    <a href="#ekskul"><i class="fa-solid fa-people-group"></i><b>Ekskul</b><span>Kegiatan siswa</span></a>
     <a href="#kontak"><i class="fa-solid fa-location-dot"></i><b>Lokasi &amp; Kontak</b><span>Hubungi atau kunjungi kami</span></a>
   </nav>
 </div>
@@ -3516,6 +3540,15 @@ async function saveSpmb() {
     showToast('✅ Data SPMB berhasil disimpan!');
   } catch (e) { showToast('❌ ' + e.message, true); }
 }
+
+// HP: tombol WhatsApp menyingkir selagi layar digulir, muncul lagi saat berhenti
+(function(){
+  var t, wa = document.getElementById('waFloat');
+  window.addEventListener('scroll', function(){
+    wa.classList.add('sembunyi'); clearTimeout(t);
+    t = setTimeout(function(){ wa.classList.remove('sembunyi'); }, 700);
+  }, { passive:true });
+})();
 
 // Sembunyikan bagian kosong beserta tautan menunya
 function toggleSection(id, tampil) {
