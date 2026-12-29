@@ -1912,7 +1912,7 @@ Pas foto 3 x 4 (4 lembar)</textarea></div>
           <input type="file" id="beritaFoto" accept="image/*" multiple onchange="previewMultiImg(this,'beritaFotoPreview','berita')">
           📷 Klik untuk pilih foto (bisa pilih lebih dari satu)
         </div>
-        <div id="beritaFotoPreview" class="multi-preview-grid"></div><div id="beritaFotoCount" class="upload-count-badge" style="display:none"></div>
+        <div id="beritaFotoLama" class="multi-preview-grid"></div><div id="beritaFotoPreview" class="multi-preview-grid"></div><div id="beritaFotoCount" class="upload-count-badge" style="display:none"></div>
         <p class="form-hint" id="beritaFotoHint">Kosongkan jika tidak ingin mengubah</p>
       </div>
       <!-- Video -->
@@ -1957,7 +1957,7 @@ Pas foto 3 x 4 (4 lembar)</textarea></div>
           <input type="file" id="ekskulFoto" accept="image/*" multiple onchange="previewMultiImg(this,'ekskulFotoPreview','ekskul')">
           📷 Klik untuk pilih foto kegiatan (bisa pilih lebih dari satu)
         </div>
-        <div id="ekskulFotoPreview" class="multi-preview-grid"></div><div id="ekskulFotoCount" class="upload-count-badge" style="display:none"></div>
+        <div id="ekskulFotoLama" class="multi-preview-grid"></div><div id="ekskulFotoPreview" class="multi-preview-grid"></div><div id="ekskulFotoCount" class="upload-count-badge" style="display:none"></div>
       </div>
       <!-- Video -->
       <div id="ekskulVideoSection" style="display:none">
@@ -1998,9 +1998,9 @@ Pas foto 3 x 4 (4 lembar)</textarea></div>
       <label class="form-label">Foto Profil</label>
       <div class="upload-area" onclick="document.getElementById('guruFoto').click()">
         <input type="file" id="guruFoto" accept="image/*" onchange="previewImg(this,'guruFotoPreview')">
-        📷 Klik untuk upload foto (rekomendasi: 300x300px)
+        📷 Klik untuk upload foto (tegak 3:4, misalnya 600x800px)
       </div>
-      <img id="guruFotoPreview" src="" class="upload-preview" style="display:none;border-radius:50%;width:100px;height:100px;object-fit:cover">
+      <img id="guruFotoPreview" src="" class="upload-preview" style="display:none;border-radius:8px;width:120px;height:160px;object-fit:cover;object-position:center top">
     </div>
     <button class="btn-submit" onclick="saveGuru()" id="btnSaveGuru">💾 Simpan Data Guru</button>
   </div>
@@ -2945,13 +2945,7 @@ async function editBerita(id) {
     prev.src = b.video; prev.style.display = 'block';
   } else if (b.foto) {
     setMediaMode('berita', 'foto');
-    // Tampilkan foto pertama sebagai preview (bisa array JSON)
-    var previewFoto = b.foto;
-    try { var arr = JSON.parse(b.foto); if (Array.isArray(arr) && arr.length) previewFoto = arr[0]; } catch(e){}
-    var prev = document.getElementById('beritaFotoPreview');
-    prev.innerHTML = '<div class="multi-preview-item"><img src="' + previewFoto + '" style="width:100%;height:100%;object-fit:cover"></div>';
-    var cnt = document.getElementById('beritaFotoCount');
-    if (cnt) { cnt.style.display='inline-block'; cnt.textContent='Foto tersimpan'; }
+    tampilFotoLama('berita');
   }
   document.getElementById('beritaFotoHint').textContent = 'Kosongkan jika tidak ingin mengubah';
   openModal('beritaModal');
@@ -2977,11 +2971,7 @@ async function editEkskul(id) {
     prev.src = e.video; prev.style.display = 'block';
   } else if (e.foto) {
     setMediaMode('ekskul', 'foto');
-    var pf = e.foto;
-    try { var arrE = JSON.parse(e.foto); if (Array.isArray(arrE) && arrE.length) pf = arrE[0]; } catch(err) {}
-    document.getElementById('ekskulFotoPreview').innerHTML = '<div class="multi-preview-item"><img src="' + escAttr(pf) + '"></div>';
-    var cE = document.getElementById('ekskulFotoCount');
-    if (cE) { cE.style.display = 'inline-block'; cE.textContent = 'Foto tersimpan'; }
+    tampilFotoLama('ekskul');
   }
   openModal('ekskulModal');
 }
@@ -3000,8 +2990,6 @@ async function editGuru(id) {
   if (g.foto) {
     const prev = document.getElementById('guruFotoPreview');
     prev.src = g.foto; prev.style.display = 'block';
-    prev.style.borderRadius = '50%';
-    prev.style.width = '100px'; prev.style.height = '100px';
   }
   openModal('guruModal');
 }
@@ -3192,6 +3180,28 @@ function clearMultiPhotos(feature) {
   var countEl = document.getElementById(countId);
   if (grid) grid.innerHTML = '';
   if (countEl) countEl.style.display = 'none';
+  var lama = document.getElementById(feature + 'FotoLama');
+  if (lama) lama.innerHTML = '';
+}
+
+// Foto yang sudah tersimpan: tiap foto punya tombol buang (berlaku setelah disimpan)
+function daftarFoto(nilai) {
+  if (!nilai) return [];
+  try { var a = JSON.parse(nilai); return Array.isArray(a) ? a : [nilai]; } catch (e) { return [nilai]; }
+}
+function tampilFotoLama(feature) {
+  var fotos = daftarFoto(feature === 'berita' ? editingBeritaImg : editingEkskulImg);
+  document.getElementById(feature + 'FotoLama').innerHTML = fotos.map(function(u, i) {
+    return '<div class="multi-preview-item"><img src="' + escAttr(cld(u, 200)) + '" alt="foto tersimpan ' + (i+1) + '">' +
+      '<button type="button" class="remove-photo" title="Buang foto ini" onclick="buangFotoLama(\'' + feature + '\',' + i + ')">✕</button></div>';
+  }).join('');
+}
+function buangFotoLama(feature, i) {
+  var fotos = daftarFoto(feature === 'berita' ? editingBeritaImg : editingEkskulImg);
+  fotos.splice(i, 1);
+  var nilai = fotos.length ? JSON.stringify(fotos) : null;
+  if (feature === 'berita') editingBeritaImg = nilai; else editingEkskulImg = nilai;
+  tampilFotoLama(feature);
 }
 
 // Galeri multi upload
