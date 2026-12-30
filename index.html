@@ -1106,9 +1106,10 @@ footer { padding-bottom:6rem; }
 @media(min-width:901px) and (max-width:1100px){ .nav-links a { padding:6px 4px; font-size:0.85rem; } .nav-daftar { padding:7px 10px !important; } }
 </style>
 <style>
-.geser.geser-detail .geser-kotak { aspect-ratio:auto; height:min(55vh, 68vw); border-radius:12px; }
+.geser.geser-detail { clear:both; }
+.geser.geser-detail .geser-kotak { aspect-ratio:16/9; width:100%; max-height:72vh; border-radius:12px; }
 .geser.geser-detail .geser-kotak img, .geser.geser-detail .geser-kotak video { max-height:100% !important; }
-.modal-lg > .modal-close { display:flex; align-items:center; justify-content:center; width:40px; height:40px; margin:-20px -20px -20px 0;
+.modal-lg > .modal-close { display:flex; align-items:center; justify-content:center; width:40px; height:40px; margin:-24px -24px 8px 0; top:-24px !important;
   border-radius:50%; background:#fff; color:var(--gelap); box-shadow:0 2px 10px rgba(0,0,0,.25); }
 </style>
 </head>
@@ -3463,7 +3464,7 @@ async function openBeritaDetail(idx) {
   if (!b) return;
 
   var mediaHtml = geserMedia(b.foto, b.video, 1000, true);
-  if (mediaHtml) mediaHtml = '<div style="margin-bottom:1rem">' + mediaHtml + '</div>';
+  if (mediaHtml) mediaHtml = '<div style="clear:both;margin-bottom:1rem">' + mediaHtml + '</div>';
 
   var overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
@@ -3657,6 +3658,18 @@ function geserKe(box, i) {
   }
   box.querySelectorAll('.geser-titik button').forEach(function(d, n){ d.classList.toggle('aktif', n === i); });
 }
+// di tampilan detail, bentuk kotak mengikuti foto/video pertama (dibatasi agar tidak terlalu tinggi)
+function paskanKotak(e) {
+  var m = e.target, kotak = m.parentNode;
+  if (!kotak || !kotak.classList || !kotak.classList.contains('geser-kotak')) return;
+  if (!kotak.parentNode.classList.contains('geser-detail') || kotak.dataset.pas || m !== kotak.firstElementChild) return;
+  var w = m.naturalWidth || m.videoWidth, t = m.naturalHeight || m.videoHeight;
+  if (!w || !t) return;
+  kotak.style.aspectRatio = Math.min(2.4, Math.max(4/3, w / t));
+  kotak.dataset.pas = '1';
+}
+document.addEventListener('load', paskanKotak, true);
+document.addEventListener('loadedmetadata', paskanKotak, true);
 // klik titik tidak ikut membuka berita
 document.addEventListener('click', function(e) {
   var d = e.target.closest ? e.target.closest('.geser-titik button') : null;
