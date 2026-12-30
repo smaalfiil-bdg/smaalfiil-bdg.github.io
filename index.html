@@ -1082,6 +1082,16 @@ footer { padding-bottom:6rem; }
 .t-ekskul::after { content:'Ekstrakurikuler'; }
 @media(max-width:600px){ .t-ekskul::after { content:'Ekskul'; } }
 </style>
+<style>
+.geser { position:relative; }
+.geser .geser-kotak { position:relative; aspect-ratio:4/3; background:var(--krem); overflow:hidden; }
+.geser .geser-kotak img, .geser .geser-kotak video { position:absolute; inset:0; width:100% !important; height:100% !important; object-fit:contain !important; }
+.geser .geser-kotak img { opacity:0; transition:opacity .6s; }
+.geser .geser-kotak img.aktif { opacity:1; }
+.geser-titik { display:flex; justify-content:center; gap:6px; padding:8px 0; }
+.geser-titik button { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:#c3cbd9; cursor:pointer; }
+.geser-titik button.aktif { background:var(--emas); }
+</style>
 </head>
 <body>
 
@@ -1128,9 +1138,9 @@ footer { padding-bottom:6rem; }
       <div class="hero-logo-wrap" id="heroLogoWrap">
         <span class="hero-logo-placeholder" id="heroLogoText">AF</span>
       </div>
-      <div class="hero-badges" id="heroBadges" style="display:flex">
+      <div class="hero-badges" id="heroBadges" style="display:none">
         <a id="heroAnnounce" class="hero-announce" href="https://docs.google.com/forms/d/e/1FAIpQLSeHAEBnzvPYJNnYepsCZ7wOIuxK6MC4fh1XL6qlsGWeerxCEQ/viewform" target="_blank" rel="noopener" style="display:none"></a>
-        <span id="heroAkreditasi" class="hero-akre" style="display:inline-block">🏅 Terakreditasi A</span>
+        <span id="heroAkreditasi" class="hero-akre" style="display:none"></span>
       </div>
       <div class="hero-subtitle">Selamat Datang di</div>
       <h1 class="hero-title">SMA AL-FIIL</h1>
@@ -1931,10 +1941,10 @@ Pas foto 3 x 4 (4 lembar)</textarea></div>
       <!-- Video -->
       <div id="beritaVideoSection" style="display:none">
         <div class="upload-area" onclick="document.getElementById('beritaVideo').click()">
-          <input type="file" id="beritaVideo" accept="video/mp4,video/webm" onchange="previewVideo(this,'beritaVideoPreview')">
-          🎬 Klik untuk upload video berita (MP4/WebM, maks 100MB)
+          <input type="file" id="beritaVideo" multiple accept="video/mp4,video/webm" onchange="previewVideo(this,'beritaVideoPreview')">
+          🎬 Klik untuk upload video berita (bisa lebih dari satu; MP4/WebM, maks 100MB per video)
         </div>
-        <video id="beritaVideoPreview" style="display:none;width:100%;border-radius:8px;margin-top:0.5rem;max-height:180px" controls muted></video>
+        <div id="beritaVideoLama" class="multi-preview-grid"></div><video id="beritaVideoPreview" style="display:none;width:100%;border-radius:8px;margin-top:0.5rem;max-height:180px" controls muted></video>
         <p class="form-hint">Kosongkan jika tidak ingin mengubah</p>
       </div>
     </div>
@@ -1975,10 +1985,10 @@ Pas foto 3 x 4 (4 lembar)</textarea></div>
       <!-- Video -->
       <div id="ekskulVideoSection" style="display:none">
         <div class="upload-area" onclick="document.getElementById('ekskulVideo').click()">
-          <input type="file" id="ekskulVideo" accept="video/mp4,video/webm" onchange="previewVideo(this,'ekskulVideoPreview')">
-          🎬 Klik untuk upload video kegiatan (MP4/WebM, maks 100MB)
+          <input type="file" id="ekskulVideo" multiple accept="video/mp4,video/webm" onchange="previewVideo(this,'ekskulVideoPreview')">
+          🎬 Klik untuk upload video kegiatan (bisa lebih dari satu; MP4/WebM, maks 100MB per video)
         </div>
-        <video id="ekskulVideoPreview" style="display:none;width:100%;border-radius:8px;margin-top:0.5rem;max-height:180px" controls muted></video>
+        <div id="ekskulVideoLama" class="multi-preview-grid"></div><video id="ekskulVideoPreview" style="display:none;width:100%;border-radius:8px;margin-top:0.5rem;max-height:180px" controls muted></video>
         <p class="form-hint">Kosongkan jika tidak ingin mengubah</p>
       </div>
     </div>
@@ -2221,14 +2231,7 @@ async function loadBerita() {
         firstFoto = Array.isArray(arr) ? arr[0] : b.foto;
       } catch(e) { firstFoto = b.foto; }
     }
-    var mediaHtml = '';
-    if (b.video) {
-      mediaHtml = '<video src="' + escAttr(b.video) + '" class="news-img" style="width:100%;height:200px;object-fit:cover;display:block" muted playsinline loop preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video>';
-    } else if (firstFoto) {
-      mediaHtml = '<img src="' + escAttr(cld(firstFoto, 600)) + '" class="news-img" style="width:100%;height:200px;object-fit:cover;display:block" loading="lazy" alt="">';
-    } else {
-      mediaHtml = '<div class="news-img-placeholder">📰</div>';
-    }
+    var mediaHtml = geserMedia(b.foto, b.video, 600) || '<div class="news-img-placeholder">📰</div>';
 
     // Simpan index ke data-index, bukan ID langsung (hindari masalah quote)
     html += '<div class="news-card" data-bidx="' + i + '" style="position:relative;cursor:pointer">' +
@@ -2263,25 +2266,7 @@ async function loadEkskul() {
     return;
   }
   grid.innerHTML = rows.map(function(e) {
-    var media = '';
-    if (e.video) {
-      media = '<div style="position:relative"><video src="'+escAttr(e.video)+'" style="width:100%;height:180px;object-fit:cover;display:block" muted playsinline loop onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0"></video><div style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.8rem;padding:2px 7px;border-radius:8px">▶ Video</div></div>';
-    } else if (e.foto) {
-      var fotos = [];
-      try { fotos = JSON.parse(e.foto); if (!Array.isArray(fotos)) fotos = [e.foto]; } catch(err) { fotos = [e.foto]; }
-      if (fotos.length > 1) {
-        var sid = 'se_'+e.id;
-        media = '<div id="'+sid+'" style="position:relative;height:180px;overflow:hidden">' +
-          fotos.map(function(u,i){ return '<img src="'+escAttr(cld(u,600))+'" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;transition:opacity 0.4s;opacity:'+(i===0?1:0)+'" loading="lazy">'; }).join('') +
-          '<div style="position:absolute;bottom:5px;left:0;right:0;display:flex;justify-content:center;gap:3px">' +
-          fotos.map(function(_,i){ return '<div style="width:5px;height:5px;border-radius:50%;background:'+(i===0?'#fff':'rgba(255,255,255,0.5)')+';cursor:pointer" onclick="goSlide(&quot;'+sid+'&quot;,'+i+')"></div>'; }).join('') +
-          '</div><div style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.8rem;padding:2px 7px;border-radius:8px">📷 '+fotos.length+'</div></div>';
-      } else {
-        media = '<img src="'+escAttr(cld(fotos[0],600))+'" style="width:100%;height:180px;object-fit:cover;display:block" loading="lazy">';
-      }
-    } else {
-      media = '<div class="ekskul-img-placeholder">'+getEkskulEmoji(e.nama)+'</div>';
-    }
+    var media = geserMedia(e.foto, e.video, 600) || '<div class="ekskul-img-placeholder">'+getEkskulEmoji(e.nama)+'</div>';
     return '<div class="ekskul-card">' + media +
       '<div class="ekskul-body">'+
       '<div class="ekskul-name">'+escHtml(e.nama)+'</div>'+
@@ -2375,10 +2360,7 @@ async function loadProfil() {
     if (el) el.value = map.hero_desc;
   }
   
-  var akre = map.akreditasi === undefined ? 'Terakreditasi A' : map.akreditasi;
-  applyHeroBadges(map.pengumuman, akre);
-  var huruf = akre.replace(/terakreditasi|akreditasi/ig,'').trim();
-  if (huruf) document.getElementById('profilAkreditasi').textContent = huruf;
+  applyHeroBadges(map.pengumuman, map.akreditasi);
   applySambutan(map);
   applyIdentitas(map);
   applySpmb(map);
@@ -2456,7 +2438,7 @@ async function adminLoadBerita() {
     var firstFoto = '';
     if (b.foto) { try { var a=JSON.parse(b.foto); firstFoto=Array.isArray(a)?a[0]:b.foto; } catch(e){ firstFoto=b.foto; } }
     var thumb = b.video
-      ? '<video src="'+escAttr(b.video)+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
+      ? '<video src="'+escAttr(daftarFoto(b.video)[0])+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
       : firstFoto ? '<img src="'+escAttr(firstFoto)+'" class="admin-item-img" alt="">'
       : '<div class="admin-item-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--hijau)">📰</div>';
     html +=
@@ -2498,7 +2480,7 @@ async function adminLoadEkskul() {
     var firstFoto = '';
     if (e.foto) { try { var a=JSON.parse(e.foto); firstFoto=Array.isArray(a)?a[0]:e.foto; } catch(err){ firstFoto=e.foto; } }
     var thumb = e.video
-      ? '<video src="'+escAttr(e.video)+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
+      ? '<video src="'+escAttr(daftarFoto(e.video)[0])+'" class="admin-item-img" muted playsinline style="object-fit:cover" onmouseenter="this.play()" onmouseleave="this.pause()"></video>'
       : firstFoto ? '<img src="'+escAttr(firstFoto)+'" class="admin-item-img" alt="">'
       : '<div class="admin-item-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--hijau)">'+getEkskulEmoji(e.nama)+'</div>';
     html +=
@@ -2612,7 +2594,7 @@ async function adminLoadProfil() {
   if (map.tagline && f('adminTagline')) f('adminTagline').value = map.tagline;
   if (map.hero_desc && f('adminHeroDesc')) f('adminHeroDesc').value = map.hero_desc;
   if (f('adminPengumuman')) f('adminPengumuman').value = map.pengumuman || '';
-  if (f('adminAkreditasi')) f('adminAkreditasi').value = map.akreditasi === undefined ? 'Terakreditasi A' : map.akreditasi;
+  if (f('adminAkreditasi')) f('adminAkreditasi').value = map.akreditasi || '';
   isiAdminSambutan(map);
   isiAdminIdentitas(map);
   Object.keys(SPMB_FIELD).forEach(function(k){ if (map[k]) f(SPMB_FIELD[k]).value = map[k]; });
@@ -2631,13 +2613,16 @@ async function saveBerita() {
     if (!judul) throw new Error('Judul tidak boleh kosong');
 
     const videoEl = document.getElementById('beritaVideo');
-    const videoFile = videoEl ? videoEl.files[0] : null;
+    const videoFiles = videoEl ? Array.from(videoEl.files) : [];
 
     let foto = editingBeritaImg || null;
     let video = editingBeritaVideo || null;
 
-    if (videoFile) {
-      video = await uploadVideoToCloudinary(videoFile);
+    if (videoFiles.length) {
+      const baru = [];
+      for (const file of videoFiles) baru.push(await uploadVideoToCloudinary(file));
+      const semua = daftarFoto(editingBeritaVideo).concat(baru.filter(Boolean));
+      video = semua.length > 1 ? JSON.stringify(semua) : (semua[0] || null);
       foto = null;
     } else if (_multiFiles['berita'] && _multiFiles['berita'].length > 0) {
       const urls = await uploadMultiplePhotos('berita');
@@ -2683,14 +2668,16 @@ async function saveEkskul() {
     if (!nama) throw new Error('Nama ekskul tidak boleh kosong');
 
     const videoEl = document.getElementById('ekskulVideo');
-    const videoFile = videoEl ? videoEl.files[0] : null;
+    const videoFiles = videoEl ? Array.from(videoEl.files) : [];
 
     let foto = editingEkskulImg || null;
     let video = editingEkskulVideo || null;
 
-    if (videoFile) {
-      // Upload video
-      video = await uploadVideoToCloudinary(videoFile);
+    if (videoFiles.length) {
+      const baru = [];
+      for (const file of videoFiles) baru.push(await uploadVideoToCloudinary(file));
+      const semua = daftarFoto(editingEkskulVideo).concat(baru.filter(Boolean));
+      video = semua.length > 1 ? JSON.stringify(semua) : (semua[0] || null);
       foto = null;
     } else if (_multiFiles['ekskul'] && _multiFiles['ekskul'].length > 0) {
       // Upload foto (bisa banyak) via _multiFiles
@@ -2952,12 +2939,12 @@ async function editBerita(id) {
   document.getElementById('beritaIsi').value = b.isi||'';
   clearMultiPhotos('berita');
   var _bv = document.getElementById('beritaVideo'); if (_bv) _bv.value = '';
+  document.getElementById('beritaVideoPreview').style.display = 'none';
   editingBeritaImg = b.foto;
   editingBeritaVideo = b.video;
   if (b.video) {
     setMediaMode('berita', 'video');
-    const prev = document.getElementById('beritaVideoPreview');
-    prev.src = b.video; prev.style.display = 'block';
+    tampilVideoLama('berita');
   } else if (b.foto) {
     setMediaMode('berita', 'foto');
     tampilFotoLama('berita');
@@ -2978,12 +2965,12 @@ async function editEkskul(id) {
   document.getElementById('ekskulJadwal').value = e.jadwal||'';
   clearMultiPhotos('ekskul');
   var _ev = document.getElementById('ekskulVideo'); if (_ev) _ev.value = '';
+  document.getElementById('ekskulVideoPreview').style.display = 'none';
   editingEkskulImg = e.foto;
   editingEkskulVideo = e.video;
   if (e.video) {
     setMediaMode('ekskul', 'video');
-    const prev = document.getElementById('ekskulVideoPreview');
-    prev.src = e.video; prev.style.display = 'block';
+    tampilVideoLama('ekskul');
   } else if (e.foto) {
     setMediaMode('ekskul', 'foto');
     tampilFotoLama('ekskul');
@@ -3195,8 +3182,7 @@ function clearMultiPhotos(feature) {
   var countEl = document.getElementById(countId);
   if (grid) grid.innerHTML = '';
   if (countEl) countEl.style.display = 'none';
-  var lama = document.getElementById(feature + 'FotoLama');
-  if (lama) lama.innerHTML = '';
+  ['FotoLama','VideoLama'].forEach(function(x){ var lama = document.getElementById(feature + x); if (lama) lama.innerHTML = ''; });
 }
 
 // Foto yang sudah tersimpan: tiap foto punya tombol buang (berlaku setelah disimpan)
@@ -3415,31 +3401,8 @@ async function openBeritaDetail(idx) {
   var b = (typeof idx === 'number') ? beritaAllCache[idx] : beritaAllCache.find(function(x){ return x.id == idx; });
   if (!b) return;
 
-  // Siapkan media (foto pertama jika array, atau video)
-  var mediaHtml = '';
-  if (b.video) {
-    mediaHtml = '<video src="' + escAttr(b.video) + '" controls style="width:100%;border-radius:12px;margin-bottom:1rem;max-height:350px;object-fit:cover"></video>';
-  } else if (b.foto) {
-    var fotos = [];
-    try { fotos = JSON.parse(b.foto); if (!Array.isArray(fotos)) fotos = [b.foto]; }
-    catch(e) { fotos = [b.foto]; }
-    if (fotos.length === 1) {
-      mediaHtml = '<img src="' + escAttr(fotos[0]) + '" style="width:100%;border-radius:12px;margin-bottom:1rem;max-height:350px;object-fit:cover" loading="lazy">';
-    } else if (fotos.length > 1) {
-      // Slideshow untuk multi foto
-      var slidesHtml = fotos.map(function(u, i) {
-        return '<img src="' + escAttr(u) + '" style="width:100%;border-radius:12px;max-height:350px;object-fit:cover;display:' + (i === 0 ? 'block' : 'none') + '" data-slide="' + i + '" loading="lazy">';
-      }).join('');
-      var dotsHtml = fotos.map(function(_, i) {
-        return '<span onclick="detailSlide(this,' + i + ')" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + (i === 0 ? 'var(--emas)' : 'rgba(0,0,0,0.2)') + ';cursor:pointer;margin:0 3px;transition:background 0.2s"></span>';
-      }).join('');
-      mediaHtml = '<div id="detailSlideshow" style="margin-bottom:1rem">' +
-        slidesHtml +
-        '<div style="text-align:center;margin-top:8px">' + dotsHtml + '</div>' +
-        '<div style="text-align:center;font-size:0.8rem;color:var(--abu);margin-top:4px">📷 ' + fotos.length + ' foto</div>' +
-        '</div>';
-    }
-  }
+  var mediaHtml = geserMedia(b.foto, b.video, 1000, true);
+  if (mediaHtml) mediaHtml = '<div style="margin-bottom:1rem">' + mediaHtml + '</div>';
 
   var overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
@@ -3588,17 +3551,90 @@ document.addEventListener('load', function(e) {
     img.parentElement.style.setProperty('aspect-ratio', Math.max(img.naturalWidth / img.naturalHeight, 0.75));
 }, true);
 
+// ===== VIDEO TERSIMPAN (bisa dibuang satu per satu) =====
+function tampilVideoLama(feature) {
+  var list = daftarFoto(feature === 'berita' ? editingBeritaVideo : editingEkskulVideo);
+  document.getElementById(feature + 'VideoLama').innerHTML = list.map(function(u, i) {
+    return '<div class="multi-preview-item"><video src="' + escAttr(u) + '" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>' +
+      '<button type="button" class="remove-photo" title="Buang video ini" onclick="buangVideoLama(\'' + feature + '\',' + i + ')">✕</button></div>';
+  }).join('');
+}
+function buangVideoLama(feature, i) {
+  var list = daftarFoto(feature === 'berita' ? editingBeritaVideo : editingEkskulVideo);
+  list.splice(i, 1);
+  var nilai = list.length ? JSON.stringify(list) : null;
+  if (feature === 'berita') editingBeritaVideo = nilai; else editingEkskulVideo = nilai;
+  tampilVideoLama(feature);
+}
+
+// ===== GESER OTOMATIS =====
+// Foto berganti tiap 4 detik; video pindah ke berikutnya setelah selesai diputar.
+var JEDA_FOTO = 4000;
+function geserMedia(foto, video, lebar, detail) {
+  var videos = daftarFoto(video), list = videos.length ? videos : daftarFoto(foto);
+  if (!list.length) return '';
+  var isi = videos.length
+    ? '<video src="' + escAttr(list[0]) + '" muted playsinline preload="metadata"' + (detail ? ' controls' : '') + (list.length === 1 ? ' loop' : '') + '></video>'
+    : list.map(function(u, i) {
+        return '<img src="' + escAttr(cld(u, lebar)) + '" alt="" loading="lazy"' + (i ? '' : ' class="aktif"') + '>';
+      }).join('');
+  var titik = list.length > 1 ? '<div class="geser-titik">' + list.map(function(_, i) {
+    return '<button type="button" aria-label="Tampilkan ke-' + (i+1) + '"' + (i ? '' : ' class="aktif"') + ' data-ke="' + i + '"></button>';
+  }).join('') + '</div>' : '';
+  return '<div class="geser' + (detail ? ' geser-detail' : '') + '" data-jenis="' + (videos.length ? 'video' : 'foto') +
+    '" data-list="' + escAttr(JSON.stringify(list)) + '"><div class="geser-kotak">' + isi + '</div>' + titik + '</div>';
+}
+function geserKe(box, i) {
+  var list = JSON.parse(box.dataset.list);
+  i = (i + list.length) % list.length;
+  box.dataset.i = i; box._t = Date.now();
+  if (box.dataset.jenis === 'video') {
+    var v = box.querySelector('video');
+    v.src = list[i]; v.play().catch(function(){});
+  } else {
+    box.querySelectorAll('img').forEach(function(im, n){ im.classList.toggle('aktif', n === i); });
+  }
+  box.querySelectorAll('.geser-titik button').forEach(function(d, n){ d.classList.toggle('aktif', n === i); });
+}
+// klik titik tidak ikut membuka berita
+document.addEventListener('click', function(e) {
+  var d = e.target.closest ? e.target.closest('.geser-titik button') : null;
+  if (!d) return;
+  e.stopPropagation(); e.preventDefault();
+  geserKe(d.closest('.geser'), Number(d.dataset.ke));
+}, true);
+document.addEventListener('ended', function(e) {
+  var box = e.target.closest ? e.target.closest('.geser') : null;
+  if (box) geserKe(box, Number(box.dataset.i || 0) + 1);
+}, true);
+// hanya yang terlihat di layar yang berjalan, agar hemat kuota
+setInterval(function() {
+  var adaDetail = document.querySelector('body > .modal-overlay:not(#loginModal)');
+  document.querySelectorAll('.geser').forEach(function(box) {
+    var r = box.getBoundingClientRect(), detail = box.classList.contains('geser-detail');
+    var terlihat = r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && (detail || !adaDetail) && !document.hidden;
+    var v = box.querySelector('video');
+    if (v) {
+      if (!terlihat) { if (!v.paused) v.pause(); return; }
+      // di tampilan detail cukup diputar sekali, supaya tombol jeda tetap dihormati
+      if (v.paused && !v.ended && !(detail && box._mulai)) { box._mulai = true; v.play().catch(function(){}); }
+    } else if (terlihat && box.querySelectorAll('img').length > 1) {
+      if (!box._t) box._t = Date.now();
+      else if (Date.now() - box._t >= JEDA_FOTO) geserKe(box, Number(box.dataset.i || 0) + 1);
+    }
+  });
+}, 500);
+
 // ===== DATA SEKOLAH (diatur dari panel admin) =====
 var emailSekolah = 'smaalfiil15' + '@' + 'gmail.com';
 var IDENTITAS = ['nama','npsn','akre','berdiri','alamat','email','wa','jenjang','status'];
-function hurufAkre(v) { return String(v || '').replace(/terakreditasi|akreditasi/ig, '').trim(); }
 function applyIdentitas(map) {
   var el = function(id){ return document.getElementById(id); };
   var v = function(k){ return map['profil_' + k]; };
   var teks = function(id, isi){ if (isi) el(id).textContent = isi; };
   teks('pNama', v('nama')); teks('pNpsn', v('npsn')); teks('pBerdiri', v('berdiri'));
   teks('pJenjang', v('jenjang')); teks('pStatus', v('status'));
-  if (map.akreditasi !== undefined) el('profilAkreditasi').textContent = hurufAkre(map.akreditasi) || '-';
+  teks('profilAkreditasi', v('akre'));
   var tahun = String(v('berdiri') || '').match(/\d{4}/);
   if (tahun) document.querySelector('.hero-stats .stat-num').textContent = tahun[0];
   if (v('alamat')) {
@@ -3620,7 +3656,7 @@ function applyIdentitas(map) {
 }
 function isiAdminIdentitas(map) {
   IDENTITAS.forEach(function(k){
-    var isi = k === 'akre' ? (map.akreditasi === undefined ? undefined : hurufAkre(map.akreditasi)) : map['profil_' + k];
+    var isi = map['profil_' + k];
     if (isi !== undefined) document.getElementById('ad_' + k).value = isi;
   });
 }
@@ -3631,15 +3667,10 @@ async function saveIdentitas() {
   if (!/^\S+@\S+\.\S+$/.test(d.email)) return showToast('❌ Format email belum benar', true);
   if (nomorWa(d.wa).length < 10) return showToast('❌ Nomor WhatsApp terlalu pendek', true);
   var data = {};
-  IDENTITAS.forEach(function(k){ if (k !== 'akre') data['profil_' + k] = d[k]; });
-  data.akreditasi = 'Terakreditasi ' + hurufAkre(d.akre);
+  IDENTITAS.forEach(function(k){ data['profil_' + k] = d[k]; });
   try {
     for (var key in data) await dbUpsert('settings', { key: key, value: data[key] });
     applyIdentitas(data);
-    document.getElementById('adminAkreditasi').value = data.akreditasi;
-    var badge = document.getElementById('heroAkreditasi');
-    badge.textContent = '🏅 ' + data.akreditasi; badge.style.display = 'inline-block';
-    document.getElementById('heroBadges').style.display = 'flex';
     showToast('✅ Data sekolah tersimpan!');
   } catch (e) { showToast('❌ ' + e.message, true); }
 }
