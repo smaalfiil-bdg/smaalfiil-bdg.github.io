@@ -1092,6 +1092,19 @@ footer { padding-bottom:6rem; }
 .geser-titik button { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:#c3cbd9; cursor:pointer; }
 .geser-titik button.aktif { background:var(--emas); }
 </style>
+<style>
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,340px)); justify-content:center; gap:1.5rem; }
+.testi { background:var(--putih); border:1px solid #e5e7eb; border-top:4px solid var(--emas); border-radius:16px; padding:1.5rem; text-align:center; }
+.testi img, .testi-inisial { width:88px; height:88px; border-radius:50%; object-fit:cover; object-position:center top; border:3px solid var(--emas); margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; }
+.testi-inisial { background:var(--hijau); color:#fff; font-weight:700; font-size:1.4rem; }
+.testi blockquote { font-style:italic; line-height:1.7; color:var(--gelap); margin-bottom:1rem; overflow-wrap:anywhere; }
+.testi figcaption { color:var(--abu); font-size:0.9rem; line-height:1.5; }
+.testi figcaption b { display:block; color:var(--hijau-tua); }
+.tracer-box { text-align:center; margin-top:2rem; }
+.tracer-box p { color:var(--abu); margin-bottom:1rem; }
+.tracer-box a { display:inline-block; text-decoration:none; }
+@media(min-width:901px) and (max-width:1100px){ .nav-links a { padding:6px 4px; font-size:0.85rem; } .nav-daftar { padding:7px 10px !important; } }
+</style>
 </head>
 <body>
 
@@ -1114,6 +1127,7 @@ footer { padding-bottom:6rem; }
     <li><a href="#ekskul">Ekskul</a></li>
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#guru">Guru</a></li>
+    <li style="display:none"><a href="#alumni">Alumni</a></li>
     <li><a href="#kontak">Kontak</a></li>
     <li><a href="#spmb" class="nav-daftar">SPMB</a></li>
   </ul>
@@ -1482,6 +1496,22 @@ footer { padding-bottom:6rem; }
   </div>
 </section>
 
+<!-- ALUMNI -->
+<section class="section section-alt" id="alumni" style="display:none">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Jejak Lulusan</span>
+      <h2 class="section-title">Alumni</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testi-grid" id="testiGrid"></div>
+    <div id="tracerBox" class="tracer-box" style="display:none">
+      <p>Kamu alumni SMA AL-FIIL? Bantu sekolah dengan mengisi data alumni.</p>
+      <a id="tracerLink" class="btn-more" target="_blank" rel="noopener">Isi Data Alumni</a>
+    </div>
+  </div>
+</section>
+
 <!-- SPMB -->
 <section class="section spmb" id="spmb">
   <div class="container">
@@ -1625,6 +1655,7 @@ footer { padding-bottom:6rem; }
       <li><button onclick="showAdmin('guru')" id="menu-guru"><i class="fa-solid fa-chalkboard-user"></i> Guru & Kepsek</button></li>
       <li><button onclick="showAdmin('profil')" id="menu-profil"><i class="fa-solid fa-school"></i> Profil Sekolah</button></li>
       <li><button onclick="showAdmin('sambutan')" id="menu-sambutan"><i class="fa-solid fa-image"></i> Sambutan &amp; Gedung</button></li>
+      <li><button onclick="showAdmin('alumni')" id="menu-alumni"><i class="fa-solid fa-user-graduate"></i> Alumni</button></li>
       <li><button onclick="showAdmin('spmb')" id="menu-spmb"><i class="fa-solid fa-user-plus"></i> SPMB</button></li>
       <li><button onclick="showAdmin('password')" id="menu-password"><i class="fa-solid fa-key"></i> Ubah Password</button></li>
       <li><button onclick="closeAdmin()" class="admin-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button></li>
@@ -1857,6 +1888,28 @@ footer { padding-bottom:6rem; }
           <img id="adminSambutanPrev" alt="Pratinjau foto" style="display:none;max-width:180px;margin-top:.8rem;border-radius:8px"></div>
         <button class="btn-add" onclick="saveSambutan()">💾 Simpan Sambutan</button>
         <button class="btn-add" onclick="hapusFoto('sambutan_foto','Sambutan')">🗑 Hapus Foto</button>
+      </div>
+    </div>
+
+    <!-- ALUMNI -->
+    <div class="admin-section" id="admin-alumni">
+      <div class="admin-title">🎓 Testimoni Alumni</div>
+      <div class="admin-card" style="max-width:640px">
+        <input type="hidden" id="testiId">
+        <div class="form-group"><label class="admin-form-label">Nama alumni</label><input type="text" class="admin-form-input" id="testiNama"></div>
+        <div class="form-group"><label class="admin-form-label">Tahun lulus (contoh: 2020)</label><input type="text" class="admin-form-input" id="testiTahun"></div>
+        <div class="form-group"><label class="admin-form-label">Kegiatan sekarang (contoh: Kuliah di ..., Bekerja di ...)</label><input type="text" class="admin-form-input" id="testiKegiatan"></div>
+        <div class="form-group"><label class="admin-form-label">Kesan untuk sekolah (singkat)</label><textarea class="admin-form-textarea" id="testiKesan"></textarea></div>
+        <div class="form-group" style="margin-bottom:1rem"><label class="admin-form-label">Foto (opsional, maks 10MB)</label><input type="file" accept="image/*" id="testiFoto"></div>
+        <label class="admin-form-label" style="margin-bottom:1rem"><input type="checkbox" id="testiIzin"> Alumni sudah setuju nama, foto, dan kesannya ditampilkan</label>
+        <button class="btn-add" id="btnTesti" onclick="saveTesti()">💾 Simpan Testimoni</button>
+        <button class="btn-add" onclick="resetTesti()">Batal / Isi Baru</button>
+      </div>
+      <div class="admin-grid" id="adminTestiList"></div>
+      <div class="admin-title" style="margin-top:2rem">📋 Tracer Alumni</div>
+      <div class="admin-card" style="max-width:640px">
+        <div class="form-group"><label class="admin-form-label">Tautan Google Form data alumni (diawali https://). Kosongkan untuk menyembunyikan tombol.</label><input type="text" class="admin-form-input" id="adminTracer"></div>
+        <button class="btn-add" onclick="saveTracer()">💾 Simpan Tautan</button>
       </div>
     </div>
 
@@ -2363,6 +2416,7 @@ async function loadProfil() {
   applyHeroBadges(map.pengumuman, map.akreditasi);
   applySambutan(map);
   applyIdentitas(map);
+  applyAlumni(map);
   applySpmb(map);
 
   // Populate admin fields if open
@@ -2597,6 +2651,7 @@ async function adminLoadProfil() {
   if (f('adminAkreditasi')) f('adminAkreditasi').value = map.akreditasi || '';
   isiAdminSambutan(map);
   isiAdminIdentitas(map);
+  isiAdminAlumni(map);
   Object.keys(SPMB_FIELD).forEach(function(k){ if (map[k]) f(SPMB_FIELD[k]).value = map[k]; });
 }
 
@@ -3624,6 +3679,97 @@ setInterval(function() {
     }
   });
 }, 500);
+
+// ===== ALUMNI =====
+var dataTesti = [], tautanTracer = '';
+function bacaTesti(v) { try { var a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function applyAlumni(map) {
+  if (map.testimoni !== undefined) dataTesti = bacaTesti(map.testimoni);
+  if (map.tracer_link !== undefined) tautanTracer = /^https:\/\//i.test(map.tracer_link) ? map.tracer_link : '';
+  var el = function(id){ return document.getElementById(id); };
+  el('testiGrid').innerHTML = dataTesti.map(function(t) {
+    return '<figure class="testi">' +
+      (t.foto ? '<img src="' + escAttr(cld(t.foto, 200)) + '" alt="' + escAttr(t.nama) + '" loading="lazy">' : '<span class="testi-inisial">' + escHtml(inisial(t.nama)) + '</span>') +
+      '<blockquote>' + escHtml(t.kesan) + '</blockquote>' +
+      '<figcaption><b>' + escHtml(t.nama) + '</b>Lulus ' + escHtml(t.tahun) + (t.kegiatan ? ' · ' + escHtml(t.kegiatan) : '') + '</figcaption></figure>';
+  }).join('');
+  el('tracerBox').style.display = tautanTracer ? '' : 'none';
+  if (tautanTracer) el('tracerLink').href = tautanTracer;
+  toggleSection('alumni', dataTesti.length > 0 || !!tautanTracer);
+}
+function daftarAdminTesti() {
+  document.getElementById('adminTestiList').innerHTML = dataTesti.map(function(t) {
+    return '<div class="admin-item-card"><div class="admin-item-title">' + escHtml(t.nama) + '</div><div class="admin-item-sub">Lulus ' + escHtml(t.tahun) + '</div>' +
+      '<div class="admin-item-actions"><button class="btn-edit" onclick="editTesti(' + Number(t.id) + ')">✏ Edit</button>' +
+      '<button class="btn-del" onclick="delTesti(' + Number(t.id) + ')">🗑 Hapus</button></div></div>';
+  }).join('');
+}
+function isiAdminAlumni(map) {
+  dataTesti = bacaTesti(map.testimoni);
+  document.getElementById('adminTracer').value = map.tracer_link || '';
+  daftarAdminTesti();
+}
+// Baca ulang sebelum menyimpan; kalau gagal dibaca, jangan menimpa data lama
+async function ambilTesti() {
+  if (!sb) throw new Error('Supabase tidak tersedia');
+  var r = await sb.from('settings').select('*').order('key', { ascending: false });
+  if (r.error) throw r.error;
+  var baris = (r.data || []).find(function(x){ return x.key === 'testimoni'; });
+  return bacaTesti(baris && baris.value);
+}
+async function tulisTesti(list) {
+  var v = JSON.stringify(list);
+  await dbUpsert('settings', { key: 'testimoni', value: v });
+  applyAlumni({ testimoni: v });
+  daftarAdminTesti();
+}
+function resetTesti() {
+  ['testiId','testiNama','testiTahun','testiKegiatan','testiKesan','testiFoto'].forEach(function(id){ document.getElementById(id).value = ''; });
+  document.getElementById('testiIzin').checked = false;
+}
+function editTesti(id) {
+  var t = dataTesti.find(function(x){ return x.id === id; });
+  if (!t) return;
+  resetTesti();
+  document.getElementById('testiId').value = t.id;
+  document.getElementById('testiNama').value = t.nama;
+  document.getElementById('testiTahun').value = t.tahun;
+  document.getElementById('testiKegiatan').value = t.kegiatan || '';
+  document.getElementById('testiKesan').value = t.kesan;
+  document.getElementById('testiIzin').checked = true;
+  document.getElementById('testiNama').focus();
+}
+async function saveTesti() {
+  var f = function(id){ return document.getElementById(id).value.trim(); };
+  var t = { nama: f('testiNama'), tahun: f('testiTahun'), kegiatan: f('testiKegiatan'), kesan: f('testiKesan') };
+  if (!t.nama || !t.tahun || !t.kesan) return showToast('❌ Nama, tahun lulus, dan kesan harus diisi', true);
+  if (!document.getElementById('testiIzin').checked) return showToast('❌ Centang persetujuan alumni dulu', true);
+  var btn = document.getElementById('btnTesti'); btn.disabled = true;
+  try {
+    var foto = await unggahFoto('testiFoto');
+    var list = await ambilTesti();
+    var id = Number(f('testiId'));
+    var i = list.findIndex(function(x){ return x.id === id; });
+    t.id = i >= 0 ? id : Date.now();
+    t.foto = foto || (i >= 0 ? list[i].foto : '');
+    if (i >= 0) list[i] = t; else list.unshift(t);
+    await tulisTesti(list);
+    resetTesti();
+    showToast('✅ Testimoni tersimpan!');
+  } catch (e) { showToast('❌ ' + e.message, true); }
+  btn.disabled = false;
+}
+async function delTesti(id) {
+  if (!confirm('Hapus testimoni ini?')) return;
+  try { await tulisTesti((await ambilTesti()).filter(function(x){ return x.id !== id; })); showToast('✅ Testimoni dihapus'); }
+  catch (e) { showToast('❌ ' + e.message, true); }
+}
+async function saveTracer() {
+  var v = document.getElementById('adminTracer').value.trim();
+  if (v && !/^https:\/\//i.test(v)) return showToast('❌ Tautan harus diawali https://', true);
+  try { await dbUpsert('settings', { key: 'tracer_link', value: v }); applyAlumni({ tracer_link: v }); showToast('✅ Tautan tracer tersimpan!'); }
+  catch (e) { showToast('❌ ' + e.message, true); }
+}
 
 // ===== DATA SEKOLAH (diatur dari panel admin) =====
 var emailSekolah = 'smaalfiil15' + '@' + 'gmail.com';
