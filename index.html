@@ -1072,11 +1072,11 @@ footer { padding-bottom:6rem; }
 <style>
 .gedung-foto { display:block; width:100%; height:auto; max-height:520px; object-fit:contain; margin:0 auto 2.5rem; border-radius:16px; }
 .sambutan { display:flex; gap:2.5rem; align-items:flex-start; justify-content:center; max-width:900px; margin:0 auto; }
-.sambutan img { width:240px; flex:none; aspect-ratio:3/4; object-fit:cover; border:3px solid var(--emas); border-radius:14px; }
+.sambutan img { width:260px; height:auto; flex:none; border:3px solid var(--emas); border-radius:14px; }
 .sambutan p { color:var(--abu); line-height:1.8; margin-bottom:.8rem; }
 .sambutan .sambutan-nama { margin:1.2rem 0 0; }
 .sambutan-nama b { display:block; color:var(--hijau-tua); }
-@media(max-width:600px){ .sambutan { flex-direction:column; align-items:center; gap:1.5rem; } .sambutan img { width:200px; } }
+@media(max-width:600px){ .sambutan { flex-direction:column; align-items:center; gap:1.5rem; } .sambutan img { width:220px; } }
 </style>
 <style>
 .t-ekskul::after { content:'Ekstrakurikuler'; }
@@ -1205,15 +1205,15 @@ footer { padding-bottom:6rem; }
     <div class="profil-grid">
       <div class="profil-info">
         <table>
-          <tr><td>Nama Sekolah</td><td>SMA AL-FIIL</td></tr>
-          <tr><td>NPSN</td><td>20240394</td></tr>
+          <tr><td>Nama Sekolah</td><td id="pNama">SMA AL-FIIL</td></tr>
+          <tr><td>NPSN</td><td id="pNpsn">20240394</td></tr>
           <tr><td>Akreditasi</td><td id="profilAkreditasi">A</td></tr>
-          <tr><td>Berdiri Sejak</td><td>3 Mei 2006</td></tr>
+          <tr><td>Berdiri Sejak</td><td id="pBerdiri">3 Mei 2006</td></tr>
           <tr><td>Alamat</td><td id="alamatText">Jln. Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kab. Bandung</td></tr>
           <tr><td>Email</td><td><span id="emailDisplay1" style="color:var(--hijau);cursor:pointer" onclick="bukaEmail()">smaalfiil15&#64;gmail&#46;com</span></td></tr>
-          <tr><td>WhatsApp</td><td><a href="https://wa.me/6285659627944" style="color:var(--hijau)">0856-5962-7944</a></td></tr>
-          <tr><td>Jenjang</td><td>Sekolah Menengah Atas (SMA)</td></tr>
-          <tr><td>Status</td><td>Swasta / Yayasan</td></tr>
+          <tr><td>WhatsApp</td><td><a id="pWa" href="https://wa.me/6285659627944" style="color:var(--hijau)">0856-5962-7944</a></td></tr>
+          <tr><td>Jenjang</td><td id="pJenjang">Sekolah Menengah Atas (SMA)</td></tr>
+          <tr><td>Status</td><td id="pStatus">Swasta / Yayasan</td></tr>
         </table>
         <div style="margin-top:2rem">
           <h3 style="font-family:'Playfair Display',serif;color:var(--hijau-tua);margin-bottom:1rem;font-size:1.2rem">Tentang Sekolah</h3>
@@ -1790,6 +1790,19 @@ footer { padding-bottom:6rem; }
     <div class="admin-section" id="admin-profil">
       <div class="admin-title">🏫 Edit Profil Sekolah</div>
       <div class="admin-card">
+        <div class="admin-card-title">Data Sekolah</div>
+        <div class="form-group"><label class="admin-form-label">Nama sekolah</label><input type="text" class="admin-form-input" id="ad_nama" value="SMA AL-FIIL"></div>
+        <div class="form-group"><label class="admin-form-label">NPSN</label><input type="text" class="admin-form-input" id="ad_npsn" value="20240394"></div>
+        <div class="form-group"><label class="admin-form-label">Akreditasi (huruf saja, contoh: A)</label><input type="text" class="admin-form-input" id="ad_akre" value="A"></div>
+        <div class="form-group"><label class="admin-form-label">Berdiri sejak</label><input type="text" class="admin-form-input" id="ad_berdiri" value="3 Mei 2006"></div>
+        <div class="form-group"><label class="admin-form-label">Alamat</label><input type="text" class="admin-form-input" id="ad_alamat" value="Jln. Gajah Eretan No. 19, Gajah Mekar – Kutawaringin, Kab. Bandung"></div>
+        <div class="form-group"><label class="admin-form-label">Email</label><input type="text" class="admin-form-input" id="ad_email" value="smaalfiil15@gmail.com"></div>
+        <div class="form-group"><label class="admin-form-label">Nomor WhatsApp sekolah</label><input type="text" class="admin-form-input" id="ad_wa" value="0856-5962-7944"></div>
+        <div class="form-group"><label class="admin-form-label">Jenjang</label><input type="text" class="admin-form-input" id="ad_jenjang" value="Sekolah Menengah Atas (SMA)"></div>
+        <div class="form-group"><label class="admin-form-label">Status</label><input type="text" class="admin-form-input" id="ad_status" value="Swasta / Yayasan"></div>
+        <button class="btn-add" onclick="saveIdentitas()">💾 Simpan Data Sekolah</button>
+      </div>
+      <div class="admin-card">
         <div class="admin-card-title">Visi & Misi</div>
         <div class="form-group" style="margin-bottom:1rem">
           <label class="admin-form-label">Visi Sekolah</label>
@@ -1828,7 +1841,7 @@ footer { padding-bottom:6rem; }
       <div class="admin-title">👤 Sambutan Kepala Sekolah</div>
       <div class="admin-card" style="max-width:640px">
         <div class="form-group"><label class="admin-form-label">Nama kepala sekolah beserta gelar</label><input type="text" class="admin-form-input" id="adminSambutanNama"></div>
-        <div class="form-group"><label class="admin-form-label">Isi sambutan (tekan Enter untuk paragraf baru)</label><textarea class="admin-form-textarea" id="adminSambutanTeks" style="min-height:200px"></textarea></div>
+        <div class="form-group"><label class="admin-form-label">Isi sambutan (tekan Enter untuk paragraf baru; nama dan jabatan tidak perlu diketik di akhir)</label><textarea class="admin-form-textarea" id="adminSambutanTeks" style="min-height:200px"></textarea></div>
         <div class="form-group" style="margin-bottom:1rem"><label class="admin-form-label">Foto kepala sekolah (opsional, tegak 3:4, maks 10MB)</label>
           <input type="file" accept="image/*" id="adminSambutanFile" onchange="previewImg(this,'adminSambutanPrev')">
           <img id="adminSambutanPrev" alt="Pratinjau foto" style="display:none;max-width:180px;margin-top:.8rem;border-radius:8px"></div>
@@ -2367,6 +2380,7 @@ async function loadProfil() {
   var huruf = akre.replace(/terakreditasi|akreditasi/ig,'').trim();
   if (huruf) document.getElementById('profilAkreditasi').textContent = huruf;
   applySambutan(map);
+  applyIdentitas(map);
   applySpmb(map);
 
   // Populate admin fields if open
@@ -2600,6 +2614,7 @@ async function adminLoadProfil() {
   if (f('adminPengumuman')) f('adminPengumuman').value = map.pengumuman || '';
   if (f('adminAkreditasi')) f('adminAkreditasi').value = map.akreditasi === undefined ? 'Terakreditasi A' : map.akreditasi;
   isiAdminSambutan(map);
+  isiAdminIdentitas(map);
   Object.keys(SPMB_FIELD).forEach(function(k){ if (map[k]) f(SPMB_FIELD[k]).value = map[k]; });
 }
 
@@ -3573,6 +3588,62 @@ document.addEventListener('load', function(e) {
     img.parentElement.style.setProperty('aspect-ratio', Math.max(img.naturalWidth / img.naturalHeight, 0.75));
 }, true);
 
+// ===== DATA SEKOLAH (diatur dari panel admin) =====
+var emailSekolah = 'smaalfiil15' + '@' + 'gmail.com';
+var IDENTITAS = ['nama','npsn','akre','berdiri','alamat','email','wa','jenjang','status'];
+function hurufAkre(v) { return String(v || '').replace(/terakreditasi|akreditasi/ig, '').trim(); }
+function applyIdentitas(map) {
+  var el = function(id){ return document.getElementById(id); };
+  var v = function(k){ return map['profil_' + k]; };
+  var teks = function(id, isi){ if (isi) el(id).textContent = isi; };
+  teks('pNama', v('nama')); teks('pNpsn', v('npsn')); teks('pBerdiri', v('berdiri'));
+  teks('pJenjang', v('jenjang')); teks('pStatus', v('status'));
+  if (map.akreditasi !== undefined) el('profilAkreditasi').textContent = hurufAkre(map.akreditasi) || '-';
+  var tahun = String(v('berdiri') || '').match(/\d{4}/);
+  if (tahun) document.querySelector('.hero-stats .stat-num').textContent = tahun[0];
+  if (v('alamat')) {
+    el('alamatText').textContent = v('alamat');
+    document.querySelector('#kontak .kontak-text').textContent = v('alamat');
+    document.querySelector('footer > div:nth-of-type(2)').textContent = v('alamat');
+  }
+  if (v('email')) {
+    emailSekolah = v('email');
+    document.querySelectorAll('[onclick="bukaEmail()"]').forEach(function(e){ e.textContent = emailSekolah; });
+  }
+  if (v('wa')) {
+    var nomor = nomorWa(v('wa'));
+    var tautan = [el('pWa'), document.querySelector('#kontak .kontak-text a'), document.querySelector('.sosmed-wa'), el('waFloat')];
+    tautan.forEach(function(a){ a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + nomor); });
+    el('pWa').textContent = v('wa');
+    document.querySelector('#kontak .kontak-text a').textContent = v('wa');
+  }
+}
+function isiAdminIdentitas(map) {
+  IDENTITAS.forEach(function(k){
+    var isi = k === 'akre' ? (map.akreditasi === undefined ? undefined : hurufAkre(map.akreditasi)) : map['profil_' + k];
+    if (isi !== undefined) document.getElementById('ad_' + k).value = isi;
+  });
+}
+async function saveIdentitas() {
+  var d = {};
+  IDENTITAS.forEach(function(k){ d[k] = document.getElementById('ad_' + k).value.trim(); });
+  if (IDENTITAS.some(function(k){ return !d[k]; })) return showToast('❌ Semua data sekolah harus diisi', true);
+  if (!/^\S+@\S+\.\S+$/.test(d.email)) return showToast('❌ Format email belum benar', true);
+  if (nomorWa(d.wa).length < 10) return showToast('❌ Nomor WhatsApp terlalu pendek', true);
+  var data = {};
+  IDENTITAS.forEach(function(k){ if (k !== 'akre') data['profil_' + k] = d[k]; });
+  data.akreditasi = 'Terakreditasi ' + hurufAkre(d.akre);
+  try {
+    for (var key in data) await dbUpsert('settings', { key: key, value: data[key] });
+    applyIdentitas(data);
+    document.getElementById('adminAkreditasi').value = data.akreditasi;
+    var badge = document.getElementById('heroAkreditasi');
+    badge.textContent = '🏅 ' + data.akreditasi; badge.style.display = 'inline-block';
+    document.getElementById('heroBadges').style.display = 'flex';
+    showToast('✅ Data sekolah tersimpan!');
+  } catch (e) { showToast('❌ ' + e.message, true); }
+}
+
 // ===== SAMBUTAN & FOTO GEDUNG =====
 var profilFoto = {};
 function applySambutan(map) {
@@ -3583,9 +3654,19 @@ function applySambutan(map) {
     if (x[1]) { img.src = x[1]; img.style.display = ''; } else { img.removeAttribute('src'); img.style.display = 'none'; }
   });
   el('sambutanNama').textContent = profilFoto.sambutan_nama || '';
-  el('sambutanTeks').innerHTML = (profilFoto.sambutan_teks || '').split('\n').filter(function(s){ return s.trim(); })
+  el('sambutanTeks').innerHTML = isiSambutan(profilFoto.sambutan_teks, profilFoto.sambutan_nama)
     .map(function(s){ return '<p>' + escHtml(s.trim()) + '</p>'; }).join('');
   el('sambutan').style.display = (profilFoto.sambutan_teks && profilFoto.sambutan_nama) ? '' : 'none';
+}
+// Nama/jabatan yang ikut diketik di akhir teks tidak ditampilkan lagi (sudah ada di bawahnya)
+function isiSambutan(teks, nama) {
+  var rapi = function(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var baris = String(teks || '').split('\n').filter(function(s){ return s.trim(); });
+  while (baris.length) {
+    var x = rapi(baris[baris.length - 1]);
+    if ((nama && x === rapi(nama)) || /^kepala(sekolah|sma(alfiil)?)$/.test(x)) baris.pop(); else break;
+  }
+  return baris;
 }
 function isiAdminSambutan(map) {
   if (map.sambutan_nama) document.getElementById('adminSambutanNama').value = map.sambutan_nama;
@@ -3851,9 +3932,7 @@ document.addEventListener('keydown', function(e) {
 
 // EMAIL HANDLER (anti Cloudflare encoding)
 function bukaEmail() {
-  var u = 'smaalfiil15';
-  var d = 'gmail.com';
-  window.location.href = 'mailto:' + u + '@' + d;
+  window.location.href = 'mailto:' + emailSekolah;
 }
 </script>
 </body>
