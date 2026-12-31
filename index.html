@@ -1107,10 +1107,30 @@ footer { padding-bottom:6rem; }
 </style>
 <style>
 .geser.geser-detail { clear:both; }
-.geser.geser-detail .geser-kotak { aspect-ratio:16/9; width:100%; max-height:72vh; border-radius:12px; }
+.geser.geser-detail .geser-kotak { aspect-ratio:16/9; width:100%; border-radius:12px; }
+.geser:not(.geser-detail) .geser-kotak img, .geser:not(.geser-detail) .geser-kotak video { object-fit:cover !important; object-position:center 30% !important; }
 .geser.geser-detail .geser-kotak img, .geser.geser-detail .geser-kotak video { max-height:100% !important; }
 .modal-lg > .modal-close { display:flex; align-items:center; justify-content:center; width:40px; height:40px; margin:-24px -24px 8px 0; top:-24px !important;
   border-radius:50%; background:#fff; color:var(--gelap); box-shadow:0 2px 10px rgba(0,0,0,.25); }
+</style>
+<style>
+.ekskul-card .geser .geser-kotak img, .ekskul-card .geser .geser-kotak video { object-fit:contain !important; object-position:center !important; }
+.ekskul-card .geser .geser-kotak::before { content:""; position:absolute; inset:0; background:var(--latar, none) center/cover; filter:blur(18px) brightness(.9); transform:scale(1.15); }
+</style>
+<style>
+.berita-isi { clear:both; }
+.berita-media { margin-bottom:.75rem; }
+.berita-teks { min-width:0; overflow-wrap:anywhere; }
+.geser.geser-detail .geser-kotak { width:min(100%, calc(38vh * var(--rasio, 1.333))); margin:0 auto; }
+@media(min-width:900px){
+  .modal.modal-lg:has(.ada-media) { max-width:min(1100px, 94vw); width:100%; }
+  .berita-isi.ada-media { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:1.75rem; align-items:start; }
+  .berita-isi.ada-media .geser.geser-detail .geser-kotak { width:min(100%, calc(68vh * var(--rasio, 1.333))); }
+}
+</style>
+<style>
+.ekskul-grid { align-items:stretch; }
+.ekskul-card .geser:not(:has(.geser-titik)) { padding-bottom:25px; }
 </style>
 </head>
 <body>
@@ -2350,7 +2370,7 @@ async function loadGaleri() {
     var dsrc = escAttr(g.video || g.foto || '');
     var media = '';
     if (g.video) {
-      media = '<video src="' + escAttr(g.video) + '" style="width:100%;height:100%;object-fit:cover" muted playsinline loop onmouseenter="this.play()" onmouseleave="this.pause()"></video>' +
+      media = '<video preload="metadata" src="' + escAttr(cldVideo(g.video)) + '" style="width:100%;height:100%;object-fit:cover" muted playsinline loop onmouseenter="this.play()" onmouseleave="this.pause()"></video>' +
               '<div style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.8rem;padding:2px 7px;border-radius:8px">▶ Video</div>';
     } else if (g.foto) {
       media = '<img src="' + escAttr(cld(g.foto, 700)) + '" alt="' + escHtml(g.caption||'') + '" loading="lazy">';
@@ -2457,7 +2477,7 @@ async function loadSettings() {
 function setHeroVideo(url) {
   var vid = document.getElementById('heroBgVideo');
   var bg = document.getElementById('heroBg');
-  vid.src = url;
+  vid.src = cldVideo(url);
   vid.style.display = 'block';
   vid.classList.add('active');
   bg.style.backgroundImage = '';
@@ -3464,7 +3484,7 @@ async function openBeritaDetail(idx) {
   if (!b) return;
 
   var mediaHtml = geserMedia(b.foto, b.video, 1000, true);
-  if (mediaHtml) mediaHtml = '<div style="clear:both;margin-bottom:1rem">' + mediaHtml + '</div>';
+  if (mediaHtml) mediaHtml = '<div class="berita-media">' + mediaHtml + '</div>';
 
   var overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
@@ -3472,10 +3492,11 @@ async function openBeritaDetail(idx) {
   overlay.innerHTML =
     '<div class="modal modal-lg" style="max-height:90vh;overflow-y:auto">' +
       '<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()" style="position:sticky;top:0;float:right;z-index:10">✕</button>' +
-      mediaHtml +
+      '<div class="berita-isi' + (mediaHtml ? ' ada-media' : '') + '">' + mediaHtml + '<div class="berita-teks">' +
       '<div style="color:var(--emas);font-size:0.82rem;margin-bottom:0.5rem;letter-spacing:1px">' + formatDate(b.tanggal||b.created_at) + '</div>' +
       '<div class="modal-title" style="margin-bottom:1rem">' + escHtml(b.judul) + '</div>' +
       '<div style="color:var(--abu);line-height:1.9;font-size:1rem;white-space:pre-wrap">' + escHtml(b.isi||'') + '</div>' +
+      '</div></div>' +
     '</div>';
 
   // Tutup saat klik overlay
@@ -3509,8 +3530,8 @@ function openLightboxVideo(src) {
   var img = document.getElementById('lightboxImg');
   var vid = document.getElementById('lightboxVideo');
   img.style.display = 'none'; img.src = '';
-  vid.src = src; vid.style.display = 'block';
-  vid.play();
+  vid.src = cldVideo(src); vid.style.display = 'block';
+  vid.play().catch(function(){});
   document.getElementById('lightbox').classList.add('open');
 }
 function closeLightbox() {
@@ -3629,11 +3650,29 @@ function buangVideoLama(feature, i) {
   tampilVideoLama(feature);
 }
 
+// ===== KOMPRES VIDEO =====
+// Video Cloudinary dikirim dalam versi ringan (maks. 1280 piksel). Bila gagal, dipakai video asli.
+var VIDEO_RINGAN = 'f_auto:video,q_auto,c_limit,w_1280,h_1280/';
+function cldVideo(url) {
+  if (!url || url.indexOf('res.cloudinary.com') === -1 || url.indexOf('/video/upload/') === -1) return url;
+  if (url.indexOf(VIDEO_RINGAN) !== -1) return url;
+  return url.replace('/video/upload/', '/video/upload/' + VIDEO_RINGAN);
+}
+document.addEventListener('error', function(e) {
+  var v = e.target;
+  if (!v || v.tagName !== 'VIDEO') return;
+  var src = v.getAttribute('src') || '';
+  if (src.indexOf(VIDEO_RINGAN) === -1) return;
+  var main = v.autoplay || !v.paused;
+  v.src = src.replace(VIDEO_RINGAN, '');
+  if (main) v.play().catch(function(){});
+}, true);
+
 // ===== GESER OTOMATIS =====
 // Foto berganti tiap 4 detik; video pindah ke berikutnya setelah selesai diputar.
 var JEDA_FOTO = 4000;
 function geserMedia(foto, video, lebar, detail) {
-  var videos = daftarFoto(video), list = videos.length ? videos : daftarFoto(foto);
+  var videos = daftarFoto(video).map(cldVideo), list = videos.length ? videos : daftarFoto(foto);
   if (!list.length) return '';
   var isi = videos.length
     ? '<video src="' + escAttr(list[0]) + '" muted playsinline preload="metadata"' + (detail ? ' controls' : '') + (list.length === 1 ? ' loop' : '') + '></video>'
@@ -3655,21 +3694,25 @@ function geserKe(box, i) {
     v.src = list[i]; v.play().catch(function(){});
   } else {
     box.querySelectorAll('img').forEach(function(im, n){ im.classList.toggle('aktif', n === i); });
+    paskanKotak(box);
   }
   box.querySelectorAll('.geser-titik button').forEach(function(d, n){ d.classList.toggle('aktif', n === i); });
 }
-// di tampilan detail, bentuk kotak mengikuti foto/video pertama (dibatasi agar tidak terlalu tinggi)
-function paskanKotak(e) {
-  var m = e.target, kotak = m.parentNode;
-  if (!kotak || !kotak.classList || !kotak.classList.contains('geser-kotak')) return;
-  if (!kotak.parentNode.classList.contains('geser-detail') || kotak.dataset.pas || m !== kotak.firstElementChild) return;
-  var w = m.naturalWidth || m.videoWidth, t = m.naturalHeight || m.videoHeight;
-  if (!w || !t) return;
-  kotak.style.aspectRatio = Math.min(2.4, Math.max(4/3, w / t));
-  kotak.dataset.pas = '1';
+// di tampilan detail, bentuk kotak mengikuti foto/video yang sedang tampil: tanpa ruang kosong, tanpa potongan
+function paskanEkskul(box) {
+  var kotak = box.querySelector('.geser-kotak'), kini = box.querySelector('img.aktif');
+  if (kini) kotak.style.setProperty('--latar', 'url("' + (kini.currentSrc || kini.src) + '")');
 }
-document.addEventListener('load', paskanKotak, true);
-document.addEventListener('loadedmetadata', paskanKotak, true);
+function paskanKotak(box) {
+  if (box && box.closest('.ekskul-card')) return paskanEkskul(box);
+  if (!box || !box.classList.contains('geser-detail')) return;
+  var m = box.querySelector('video') || box.querySelector('img.aktif');
+  var w = m && (m.naturalWidth || m.videoWidth), t = m && (m.naturalHeight || m.videoHeight);
+  if (w && t) { m.parentNode.style.aspectRatio = w / t; m.parentNode.style.setProperty('--rasio', w / t); }
+}
+function mediaSiap(e) { if (e.target.closest) paskanKotak(e.target.closest('.geser')); }
+document.addEventListener('load', mediaSiap, true);
+document.addEventListener('loadedmetadata', mediaSiap, true);
 // klik titik tidak ikut membuka berita
 document.addEventListener('click', function(e) {
   var d = e.target.closest ? e.target.closest('.geser-titik button') : null;
@@ -3686,7 +3729,7 @@ setInterval(function() {
   var adaDetail = document.querySelector('body > .modal-overlay:not(#loginModal)');
   document.querySelectorAll('.geser').forEach(function(box) {
     var r = box.getBoundingClientRect(), detail = box.classList.contains('geser-detail');
-    var terlihat = r.height > 0 && r.bottom > 0 && r.top < window.innerHeight && (detail || !adaDetail) && !document.hidden;
+    var terlihat = r.height > 0 && r.bottom > (detail ? window.innerHeight * 0.5 : 0) && r.top < window.innerHeight && (detail || !adaDetail) && !document.hidden;
     var v = box.querySelector('video');
     if (v) {
       if (!terlihat) { if (!v.paused) v.pause(); return; }
@@ -4131,5 +4174,8 @@ function bukaEmail() {
   window.location.href = 'mailto:' + emailSekolah;
 }
 </script>
+<!-- Statistik pengunjung: https://smaalfiil.goatcounter.com -->
+<script data-goatcounter="https://smaalfiil.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
